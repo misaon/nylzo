@@ -44,8 +44,8 @@ func (s *System) StdoutIsTerminal() bool {
 	return term.IsTerminal(int(s.stdout.Fd()))
 }
 
-// ReadSecret reads from the controlling terminal without echo, and on a stop signal restores the echo before the
-// process ends by that signal.
+// ReadSecret hides the echo before it shows the prompt, so keys typed right after the prompt never appear. On a stop
+// signal it restores the echo before the process ends by that signal.
 func (s *System) ReadSecret(prompt string) ([]byte, error) {
 	files, err := s.open()
 	if err != nil {
@@ -60,6 +60,11 @@ func (s *System) ReadSecret(prompt string) ([]byte, error) {
 	state, err := term.GetState(descriptor)
 	if err != nil {
 		return nil, ErrNoTerminal
+	}
+	defer term.Restore(descriptor, state) //nolint:errcheck // the read error matters more than a failed restore
+	err = hideEcho(descriptor)
+	if err != nil {
+		return nil, err
 	}
 	interrupted := make(chan os.Signal, 1)
 	stopsignal.Notify(interrupted, os.Interrupt, syscall.SIGTERM)
