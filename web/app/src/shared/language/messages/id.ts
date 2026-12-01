@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Coba lagi',
   'app.crashed': 'Terjadi kesalahan di halaman ini. Muat ulang halamannya.',
+  'app.crashed.reopen': 'Terjadi kesalahan di halaman ini. Buka lagi tautan pesannya.',
   'start.failed': 'Halaman gagal dijalankan. Periksa koneksi Anda, lalu coba lagi.',
   'start.failed.reopen': 'Halaman gagal dijalankan. Periksa koneksi Anda, lalu buka tautannya lagi.',
 
@@ -91,7 +92,7 @@ export const messages: Catalog = {
     'Server MCP. Rencananya sudah siap, kodenya belum. Jika Anda membutuhkan server MCP, tulis di GitHub Discussions.',
   'agents.missing.link': 'Discussions',
   'agents.markdown':
-    'Isi yang sama juga tersedia dalam format Markdown di /agents.md, sehingga agen dapat membacanya tanpa browser.',
+    'Isi yang sama juga tersedia dalam format Markdown di {link}, sehingga agen dapat membacanya tanpa browser.',
   'action.copy': 'Salin',
   'count.day': { other: '{count}\u{A0}hari' },
   'count.attempt': { other: '{count}\u{A0}percobaan' },
@@ -115,7 +116,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'Sedang dalam pemeliharaan',
   'maintenance.title': 'Kami segera kembali',
   'maintenance.lead': 'Nylzo untuk sementara tidak tersedia karena pemeliharaan.',
-  'maintenance.reload': 'Kami memuat ulang halaman ini setiap {seconds}\u{A0}detik.',
+  'maintenance.reload':
+    'Setelah pemeliharaan selesai, muat ulang halaman ini. Untuk membaca pesan, buka lagi tautan yang Anda terima.',
   'maintenance.retry': 'Coba sekarang',
   'maintenance.encrypted': 'Pesan tetap terenkripsi di server.',
   'maintenance.expiry': 'Masa berlaku pesan tetap berjalan selama pemeliharaan.',
@@ -202,17 +204,20 @@ export const messages: Catalog = {
   'sent.first_opened': 'Pertama dibuka: {time}',
   'sent.until': 'Berlaku hingga {time}',
   'sent.opens': 'Dibuka: {used} dari {max}',
-  'sent.unknown':
-    'Server tidak menemukan pesan ini. Mungkin pesan sudah berakhir. “Kosongkan daftar” menghapus catatannya.',
+  'sent.unknown': 'Server tidak menemukan pesan ini. Mungkin pesan sudah berakhir.',
+  'sent.forget': 'Hapus dari daftar',
+  'sent.forget.title': 'Hapus pesan dari daftar?',
+  'sent.forget.confirm': 'Jika pesan masih berlaku, pesan itu tidak bisa lagi dibatalkan dari sini.',
   'sent.failed': 'Status tidak dapat dimuat. Periksa koneksi dan coba lagi.',
   'sent.cancel': 'Batalkan pesan',
   'sent.cancel.confirm': 'Setelah dibatalkan, tidak ada lagi yang bisa membuka pesan ini.',
-  'sent.cancel.yes': 'Ya, batalkan',
   'sent.cancel.no': 'Biarkan',
   'sent.cancelled': 'Pesan sudah dibatalkan.',
+  'sent.cancel.failed': 'Pesan gagal dibatalkan. Periksa koneksi dan coba lagi.',
+  'sent.cancel.retry_later': 'Pesan gagal dibatalkan karena layanan sedang sibuk. Coba lagi dalam {time}.',
+  'sent.cancel.ended': 'Pesan tidak bisa dibatalkan lagi karena sudah berakhir.',
   'sent.forget_all': 'Kosongkan daftar',
   'sent.forget_all.confirm': 'Pesan dalam daftar ini tidak bisa lagi dibatalkan dari sini.',
-  'sent.forget_all.yes': 'Ya, kosongkan',
   'sent.keep': 'Biarkan',
   'sent.unavailable.title': 'Daftar pesan terkirim tidak bisa disimpan di sini',
   'sent.empty.title': 'Belum ada apa-apa di sini',
@@ -250,8 +255,8 @@ export const messages: Catalog = {
     'Terakhir kali, perangkat ini gagal memproses kata sandi. Jika hal ini terulang, buka tautan di perangkat lain.',
   'read.rejected.wrong': 'Kata sandi salah. Anda belum membuka pesan ini. Masih ada {attempts} lagi.',
   'read.rejected.wait': 'Kata sandi salah. Anda bisa mencoba lagi dalam {time}.',
-  'read.rejected.malformed': 'Kata sandi berisi karakter yang tidak valid.',
-  'read.rejected.long': 'Kata sandi terlalu panjang.',
+  'read.rejected.malformed': 'Kata sandi berisi karakter yang tidak valid. Tempel ulang.',
+  'read.rejected.long': 'Kata sandi terlalu panjang. Tempel hanya kata sandi dari pengirim.',
   'read.delete': 'Hapus tanpa membuka',
   'read.delete.rest': 'Hapus pesan',
   'read.delete.rest.short': 'Hapus',
@@ -260,7 +265,7 @@ export const messages: Catalog = {
   'read.terms': 'Dengan menampilkan pesan, Anda menyetujui {link}.',
   'read.copy_failed': 'Gagal menyalin. Pilih teks pesan, lalu salin secara manual.',
   'read.delete.confirm': 'Setelah itu, tidak ada yang bisa membuka pesan ini lagi, termasuk Anda.',
-  'read.delete.yes': 'Ya, hapus',
+  'read.delete.yes': 'Hapus pesan',
   'read.delete.no': 'Jangan hapus',
   'read.deleted_rest': 'Pesan sudah dihapus dan tidak bisa dibuka lagi.',
   'read.delete.failed': 'Pesan tidak dapat dihapus. Coba lagi.',
@@ -284,7 +289,8 @@ export const messages: Catalog = {
   'revealed.file': 'Lampiran',
   'revealed.file.unchecked':
     'Lampiran ini terenkripsi, sehingga Nylzo tidak dapat memindainya dengan antivirus. Unduh hanya file dari pengirim yang Anda percayai.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Unduh lampiran dari pengirim yang tidak terverifikasi?',
+  'revealed.confirm.text':
     'File apa pun bisa berisi kode berbahaya, termasuk PDF, dokumen, atau gambar. Unduh hanya jika Anda memercayai pengirimnya.',
   'revealed.confirm.extension': 'Ekstensi file:',
   'revealed.confirm.none': 'File ini tidak memiliki ekstensi.',
@@ -293,8 +299,9 @@ export const messages: Catalog = {
   'revealed.history': 'Tautan tetap ada di riwayat browser selama pesan masih bisa dibuka',
   'revealed.hidden':
     'Karakter tersembunyi atau karakter yang mengubah arah teks: {count}. Kami menampilkannya sebagai kode, misalnya U+202E, karena karakter tersebut bisa membuat teks di layar terlihat berbeda dari teks yang Anda salin.',
-  'revealed.hidden.confirm':
-    'Teks ini berisi karakter tersembunyi atau karakter yang mengubah arah teks. Salinannya akan mempertahankan karakter tersebut persis seperti yang ditulis pengirim. Tetap salin?',
+  'revealed.hidden.confirm': 'Salin karakter tersembunyi juga?',
+  'revealed.hidden.confirm.text':
+    'Salinannya akan mempertahankan karakter tersebut persis seperti yang ditulis pengirim.',
   'revealed.hidden.copy': 'Tetap salin',
   'revealed.hidden.keep': 'Jangan salin',
 
@@ -365,13 +372,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype, dan golangci-lint, pengujian protokol dan hal-hal yang kami janjikan, serta pengujian data dari server yang dicuri. Setiap commit di branch utama ditandatangani.',
   'transparency.checks.ai.title': 'Pemeriksaan dengan agen AI',
   'transparency.checks.ai':
-    'Agen AI memeriksa kode dalam lima pemeriksaan keamanan mendalam: 25\u{A0}Oktober, 1\u{A0}November, 7\u{A0}November (klien web dan server), dan 8\u{A0}November 2026 (repositori). Temuannya sudah diperbaiki dan dijelaskan di GitHub.',
+    'Agen AI memeriksa kode dalam lima pemeriksaan keamanan mendalam: 25\u{A0}Oktober, 1\u{A0}November, 7\u{A0}November (klien web dan server), dan 8\u{A0}November 2026 (repositori). Temuannya sudah diperbaiki di {link}.',
+  'transparency.checks.ai.link': 'pull request di GitHub',
   'transparency.checks.watch.title': 'Pemantauan nylzo.com',
   'transparency.checks.watch':
     'Setiap 30\u{A0}menit, kode situs dibandingkan dengan rilis yang ditandatangani. Jika berbeda: mode pemeliharaan otomatis, pemutusan oleh firewall cloud, dan laporan insiden. Setiap jam, tugas otomatis membuat pesan uji, membacanya, lalu membiarkan server menghapusnya.',
   'transparency.checks.ratings.title': 'Penilaian proyek',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (penilaian otomatis), OpenSSF Best Practices (penilaian mandiri), serta A+ di securityheaders.com dan Mozilla Observatory. Tautannya ada di README.',
+    'OpenSSF Scorecard (penilaian otomatis), OpenSSF Best Practices (penilaian mandiri), serta A+ di securityheaders.com dan Mozilla Observatory. Tautannya ada di {link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Apa yang dilihat pihak lain',
   'transparency.others.hosting.title': 'Hosting dan proxy',
   'transparency.others.hosting':
@@ -401,7 +410,7 @@ export const messages: Catalog = {
   'transparency.limits.create': 'Pesan baru dari satu alamat',
   'transparency.limits.create.value': '{hour} per jam, {day} per hari',
   'transparency.limits.read': 'Pembacaan dari satu alamat',
-  'transparency.limits.read.value': '{hour} permintaan per jam',
+  'transparency.limits.read.value': { other: '{count}\u{A0}permintaan per jam' },
   'transparency.limits.global': 'Total pesan baru per hari',
   'transparency.limits.global.value':
     '{max}, mulai dari separuh batas disertai perhitungan pencegah beban berlebih yang makin lama seiring batas makin penuh',
@@ -541,10 +550,11 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Sembunyikan kata sandi',
   'open.passphrase.empty': 'Masukkan kata sandi dari pengirim.',
   'open.chip.expires': 'Berlaku hingga {time}',
+  'open.chip.passphrase': 'Dilindungi kata sandi',
   'open.chip.opens': { other: 'Bisa dibuka {count} kali lagi' },
   'open.chip.now': 'Baru saja dibuka',
   'open.chip.last': 'Tidak bisa dibuka lagi',
-  'open.chip.clears': 'Dihapus dalam {time}',
+  'open.chip.clears': 'Hilang dari layar dalam {time}',
   'open.chip.first_opened': 'Pertama dibuka {time}',
   'open.chip.ended': 'Berakhir {time}',
   'open.step.derive.label': 'Kunci',
@@ -555,7 +565,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'dihitung sebagai satu kali dibuka',
   'open.step.download.label': 'Unduh',
   'open.step.download.title': 'Mengunduh pesan terenkripsi',
-  'open.step.download.detail': 'kunci hanya ada pada Anda',
+  'open.step.download.detail': 'kunci tidak dikirim ke server',
   'open.step.decrypt.label': 'Dekripsi',
   'open.step.decrypt.title': 'Mendekripsi',
   'open.step.decrypt.detail': 'dan memeriksa bahwa tidak ada yang mengubah pesan',
@@ -572,7 +582,8 @@ export const messages: Catalog = {
   'open.notice.cancelled.text':
     'Pesan ini tidak bisa dibuka lagi oleh siapa pun. Jika Anda masih membutuhkannya, minta tautan baru kepada pengirim.',
   'open.notice.deleted': 'Pesan ini sudah dihapus',
-  'open.notice.deleted.text': 'Penerima menghapusnya, atau operator menurunkannya.',
+  'open.notice.deleted.text':
+    'Penerima menghapusnya, atau operator menurunkannya. Jika Anda masih membutuhkannya, minta tautan baru kepada pengirim.',
   'open.notice.lost': 'Server tidak bisa lagi membuka pesan ini',
   'open.notice.lost.text':
     'Server kehilangan kuncinya, biasanya saat dimulai ulang. Pesan ini tidak bisa dibuka lagi oleh siapa pun. Minta pengirim untuk mengirimkannya lagi.',
@@ -598,16 +609,17 @@ export const messages: Catalog = {
   'open.notice.reopen.text':
     'Halaman ini hanya menyimpan kunci di memori, sehingga kunci terlupakan setelah halaman dimuat ulang. Buka tautan lagi. Jika Anda menyelesaikan pembukaan, pesan tidak akan dihitung dibuka lagi.',
   'open.notice.tampered': 'Pesan tidak dapat dibuka dengan aman',
-  'open.notice.tampered.text': 'Server atau koneksi mengembalikan data yang berbeda dari yang dibuat pengirim.',
-  'open.notice.failed': 'Terjadi kesalahan',
-  'open.notice.failed.text': 'Pesan tidak dapat dimuat. Coba lagi.',
+  'open.notice.tampered.text':
+    'Server atau koneksi mengembalikan data yang berbeda dari yang dibuat pengirim. Beri tahu pengirim dan minta tautan baru.',
+  'open.notice.failed': 'Pesan tidak dapat dimuat',
+  'open.notice.failed.text': 'Periksa koneksi Anda, lalu coba lagi.',
   'open.notice.busy': 'Layanan sedang sibuk',
   'open.notice.busy.text': 'Coba lagi dalam {time}. Mencoba lagi tidak akan dihitung sebagai dibuka.',
   'open.notice.cleared': 'Halaman tidak lagi menampilkan pesan',
   'open.notice.cleared.text': 'Karena Anda meninggalkan halaman, pesan tidak lagi ditampilkan.',
   'open.notice.timed_out': 'Waktu tampil sudah habis',
   'open.notice.timed_out.text':
-    'Pesan sudah tampil di layar selama {time}, sehingga halaman menghapusnya. Ini melindungi pesan jika Anda meninggalkan perangkat.',
+    'Pesan sudah tampil di layar selama {time}, sehingga halaman menutupnya. Ini melindungi pesan jika Anda meninggalkan perangkat.',
   'open.chip.burned': 'Dihapus tanpa dibuka',
   'open.notice.burned': 'Anda telah menghapus pesan ini',
   'open.notice.burned.text': 'Pesan ini tidak bisa dibuka lagi oleh siapa pun, termasuk Anda.',

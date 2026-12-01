@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Erneut versuchen',
   'app.crashed': 'Auf der Seite ist ein Fehler aufgetreten. Laden Sie sie neu.',
+  'app.crashed.reopen': 'Auf der Seite ist ein Fehler aufgetreten. Öffnen Sie den Link zur Nachricht erneut.',
   'start.failed': 'Die Seite konnte nicht starten. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
   'start.failed.reopen': 'Die Seite konnte nicht starten. Prüfen Sie die Verbindung und öffnen Sie den Link erneut.',
 
@@ -91,7 +92,7 @@ export const messages: Catalog = {
     'Einen MCP-Server. Der Plan steht, der Code noch nicht. Wenn Sie einen MCP-Server brauchen, schreiben Sie in die Discussions auf GitHub.',
   'agents.missing.link': 'Discussions',
   'agents.markdown':
-    'Denselben Inhalt gibt es auch als Markdown unter /agents.md, damit Agenten ihn ohne Browser lesen können.',
+    'Denselben Inhalt gibt es auch als Markdown unter {link}, damit Agenten ihn ohne Browser lesen können.',
   'action.copy': 'Kopieren',
   'count.day': { one: '{count}\u{A0}Tag', other: '{count}\u{A0}Tage' },
   'count.attempt': { one: '{count}\u{A0}Versuch', other: '{count}\u{A0}Versuche' },
@@ -116,7 +117,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'Wartung läuft',
   'maintenance.title': 'Gleich wieder da',
   'maintenance.lead': 'Nylzo ist wegen Wartungsarbeiten vorübergehend nicht erreichbar.',
-  'maintenance.reload': 'Wir laden die Seite alle {seconds}\u{A0}Sekunden neu.',
+  'maintenance.reload':
+    'Laden Sie die Seite neu, sobald die Wartung beendet ist. Eine Nachricht öffnen Sie erneut über den Link, den Sie erhalten haben.',
   'maintenance.retry': 'Jetzt versuchen',
   'maintenance.encrypted': 'Nachrichten bleiben auf dem Server verschlüsselt.',
   'maintenance.expiry': 'Die Gültigkeit der Nachrichten läuft auch während der Wartung weiter.',
@@ -206,17 +208,22 @@ export const messages: Catalog = {
   'sent.first_opened': 'Erster Aufruf: {time}',
   'sent.until': 'Gültig bis {time}',
   'sent.opens': 'Aufrufe: {used} von {max}',
-  'sent.unknown':
-    'Der Server hat die Nachricht nicht gefunden. Vielleicht ist sie schon beendet. Mit „Liste leeren“ entfernen Sie den Eintrag.',
+  'sent.unknown': 'Der Server hat die Nachricht nicht gefunden. Vielleicht ist sie schon beendet.',
+  'sent.forget': 'Aus der Liste entfernen',
+  'sent.forget.title': 'Nachricht aus der Liste entfernen?',
+  'sent.forget.confirm': 'Falls die Nachricht noch gilt, können Sie sie von hier aus nicht mehr widerrufen.',
   'sent.failed': 'Der Status konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
   'sent.cancel': 'Nachricht widerrufen',
   'sent.cancel.confirm': 'Nach dem Widerruf kann niemand mehr die Nachricht öffnen.',
-  'sent.cancel.yes': 'Ja, widerrufen',
   'sent.cancel.no': 'Behalten',
   'sent.cancelled': 'Die Nachricht ist widerrufen.',
+  'sent.cancel.failed':
+    'Die Nachricht konnte nicht widerrufen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.',
+  'sent.cancel.retry_later':
+    'Die Nachricht konnte nicht widerrufen werden, der Dienst ist überlastet. Versuchen Sie es in {time} erneut.',
+  'sent.cancel.ended': 'Widerrufen ging nicht mehr, die Nachricht ist inzwischen beendet.',
   'sent.forget_all': 'Liste leeren',
   'sent.forget_all.confirm': 'Die Nachrichten aus der Liste können Sie von hier aus nicht mehr widerrufen.',
-  'sent.forget_all.yes': 'Ja, leeren',
   'sent.keep': 'Behalten',
   'sent.unavailable.title': 'Die Liste gesendeter Nachrichten lässt sich hier nicht speichern',
   'sent.empty.title': 'Noch nichts da',
@@ -254,8 +261,8 @@ export const messages: Catalog = {
     'Beim letzten Mal konnte dieses Gerät das Passwort nicht verarbeiten. Falls das wieder passiert, öffnen Sie den Link auf einem anderen Gerät.',
   'read.rejected.wrong': 'Das Passwort stimmt nicht. Sie haben die Nachricht noch nicht geöffnet. Noch {attempts}.',
   'read.rejected.wait': 'Das Passwort stimmt nicht. Der nächste Versuch ist in {time} möglich.',
-  'read.rejected.malformed': 'Das Passwort enthält ungültige Zeichen.',
-  'read.rejected.long': 'Das Passwort ist zu lang.',
+  'read.rejected.malformed': 'Das Passwort enthält ungültige Zeichen. Fügen Sie es erneut ein.',
+  'read.rejected.long': 'Das Passwort ist zu lang. Fügen Sie nur das Passwort des Absenders ein.',
   'read.delete': 'Ohne Öffnen löschen',
   'read.delete.rest': 'Nachricht löschen',
   'read.delete.rest.short': 'Löschen',
@@ -265,7 +272,7 @@ export const messages: Catalog = {
   'read.copy_failed':
     'Kopieren ist fehlgeschlagen. Markieren Sie den Text der Nachricht und kopieren Sie ihn von Hand.',
   'read.delete.confirm': 'Danach kann niemand die Nachricht mehr öffnen, auch Sie nicht.',
-  'read.delete.yes': 'Ja, löschen',
+  'read.delete.yes': 'Nachricht löschen',
   'read.delete.no': 'Nicht löschen',
   'read.deleted_rest': 'Die verbleibenden Aufrufe sind gelöscht.',
   'read.delete.failed': 'Die Nachricht konnte nicht gelöscht werden. Versuchen Sie es erneut.',
@@ -289,7 +296,8 @@ export const messages: Catalog = {
   'revealed.file': 'Anhang',
   'revealed.file.unchecked':
     'Der Anhang ist verschlüsselt, deshalb kann Nylzo ihn nicht mit einem Virenscanner prüfen. Laden Sie nur Dateien von Absendern herunter, denen Sie vertrauen.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Anhang von einem nicht überprüften Absender herunterladen?',
+  'revealed.confirm.text':
     'Jede Datei kann Schadcode enthalten, auch ein PDF, ein Dokument oder ein Bild. Laden Sie die Datei nur herunter, wenn Sie dem Absender vertrauen.',
   'revealed.confirm.extension': 'Dateiendung:',
   'revealed.confirm.none': 'Die Datei hat keine Endung.',
@@ -298,8 +306,8 @@ export const messages: Catalog = {
   'revealed.history': 'Der Link bleibt im Browserverlauf, solange noch Aufrufe übrig sind',
   'revealed.hidden':
     'Versteckte oder die Textrichtung ändernde Zeichen: {count}. Wir zeigen sie als Codes an, zum Beispiel U+202E, weil der Text durch sie auf dem Bildschirm anders aussehen kann als das, was Sie kopieren.',
-  'revealed.hidden.confirm':
-    'Der Text enthält versteckte oder die Textrichtung ändernde Zeichen. Die Kopie behält sie genau so, wie der Absender sie geschrieben hat. Trotzdem kopieren?',
+  'revealed.hidden.confirm': 'Auch die versteckten Zeichen kopieren?',
+  'revealed.hidden.confirm.text': 'Die Kopie behält sie genau so, wie der Absender sie geschrieben hat.',
   'revealed.hidden.copy': 'Trotzdem kopieren',
   'revealed.hidden.keep': 'Nicht kopieren',
 
@@ -371,13 +379,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype und golangci-lint, Tests des Protokolls und dessen, was wir versprechen, sowie ein Test der Daten eines gestohlenen Servers. Jeder Commit im Hauptzweig ist signiert.',
   'transparency.checks.ai.title': 'Prüfungen mit KI-Agenten',
   'transparency.checks.ai':
-    'KI-Agenten haben den Code in fünf eingehenden Sicherheitsprüfungen untersucht: am 25.\u{A0}Oktober, 1.\u{A0}November, 7.\u{A0}November (Web und Server) und 8.\u{A0}November 2026 (Repository). Die Befunde sind behoben und auf GitHub beschrieben.',
+    'KI-Agenten haben den Code in fünf eingehenden Sicherheitsprüfungen untersucht: am 25.\u{A0}Oktober, 1.\u{A0}November, 7.\u{A0}November (Web und Server) und 8.\u{A0}November 2026 (Repository). Die Befunde sind in {link} behoben.',
+  'transparency.checks.ai.link': 'Pull Requests auf GitHub',
   'transparency.checks.watch.title': 'Überwachung von nylzo.com',
   'transparency.checks.watch':
     'Alle 30\u{A0}Minuten ein Abgleich des Website-Codes mit dem signierten Release. Bei einer Abweichung automatische Wartung, Trennung durch die Cloud-Firewall und eine Meldung des Vorfalls. Jede Stunde eine Testnachricht, die ein automatischer Job erstellt, liest und löschen lässt.',
   'transparency.checks.ratings.title': 'Bewertungen des Projekts',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (automatische Bewertung), OpenSSF Best Practices (Selbstbewertung) und A+ auf securityheaders.com und im Mozilla Observatory. Die Links stehen im README.',
+    'OpenSSF Scorecard (automatische Bewertung), OpenSSF Best Practices (Selbstbewertung) und A+ auf securityheaders.com und im Mozilla Observatory. Die Links stehen im {link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Was andere sehen',
   'transparency.others.hosting.title': 'Hosting und Proxy',
   'transparency.others.hosting':
@@ -407,7 +417,10 @@ export const messages: Catalog = {
   'transparency.limits.create': 'Neue Nachrichten von einer Adresse',
   'transparency.limits.create.value': '{hour} pro Stunde, {day} pro Tag',
   'transparency.limits.read': 'Lesezugriffe von einer Adresse',
-  'transparency.limits.read.value': '{hour} Anfragen pro Stunde',
+  'transparency.limits.read.value': {
+    one: '{count}\u{A0}Anfrage pro Stunde',
+    other: '{count}\u{A0}Anfragen pro Stunde',
+  },
   'transparency.limits.global': 'Neue Nachrichten insgesamt pro Tag',
   'transparency.limits.global.value':
     '{max}, ab der Hälfte mit einer Rechenaufgabe gegen Überlastung des Dienstes, die länger dauert, je voller das Limit ist',
@@ -548,10 +561,11 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Passwort ausblenden',
   'open.passphrase.empty': 'Geben Sie das Passwort vom Absender ein.',
   'open.chip.expires': 'Gültig bis {time}',
+  'open.chip.passphrase': 'Mit Passwort geschützt',
   'open.chip.opens': { one: 'Noch {count}\u{A0}Aufruf', other: 'Noch {count}\u{A0}Aufrufe' },
   'open.chip.now': 'Gerade geöffnet',
   'open.chip.last': 'Letzter Aufruf',
-  'open.chip.clears': 'Gelöscht in {time}',
+  'open.chip.clears': 'Ausgeblendet in {time}',
   'open.chip.first_opened': 'Zuerst geöffnet am {time}',
   'open.chip.ended': 'Beendet am {time}',
   'open.step.derive.label': 'Schlüssel',
@@ -562,7 +576,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'ein Aufruf wird gezählt',
   'open.step.download.label': 'Herunterladen',
   'open.step.download.title': 'Verschlüsselte Nachricht wird heruntergeladen',
-  'open.step.download.detail': 'der Schlüssel bleibt nur bei Ihnen',
+  'open.step.download.detail': 'der Schlüssel geht nicht an den Server',
   'open.step.decrypt.label': 'Entschlüsselung',
   'open.step.decrypt.title': 'Wird entschlüsselt',
   'open.step.decrypt.detail': 'und geprüft, dass niemand die Nachricht verändert hat',
@@ -579,7 +593,8 @@ export const messages: Catalog = {
   'open.notice.cancelled.text':
     'Niemand kann sie mehr öffnen. Wenn Sie sie noch brauchen, bitten Sie den Absender um einen neuen Link.',
   'open.notice.deleted': 'Die Nachricht wurde gelöscht',
-  'open.notice.deleted.text': 'Der Empfänger hat sie gelöscht oder der Betreiber hat sie entfernt.',
+  'open.notice.deleted.text':
+    'Der Empfänger hat sie gelöscht oder der Betreiber hat sie entfernt. Wenn Sie sie noch brauchen, bitten Sie den Absender um einen neuen Link.',
   'open.notice.lost': 'Der Server kann diese Nachricht nicht mehr öffnen',
   'open.notice.lost.text':
     'Der Server hat den Schlüssel dazu verloren, meist bei einem Neustart. Niemand kann sie mehr öffnen. Bitten Sie den Absender, sie erneut zu senden.',
@@ -606,16 +621,16 @@ export const messages: Catalog = {
     'Die Seite hält den Schlüssel nur im Arbeitsspeicher und hat ihn beim Neuladen vergessen. Öffnen Sie den Link erneut. Wenn Sie das Öffnen abschließen, wird kein weiterer Aufruf verbraucht.',
   'open.notice.tampered': 'Die Nachricht lässt sich nicht sicher öffnen',
   'open.notice.tampered.text':
-    'Der Server oder die Verbindung hat andere Daten geliefert, als der Absender erstellt hat.',
-  'open.notice.failed': 'Etwas ist schiefgelaufen',
-  'open.notice.failed.text': 'Die Nachricht konnte nicht geladen werden. Versuchen Sie es erneut.',
+    'Der Server oder die Verbindung hat andere Daten geliefert, als der Absender erstellt hat. Informieren Sie den Absender und bitten Sie um einen neuen Link.',
+  'open.notice.failed': 'Die Nachricht konnte nicht geladen werden',
+  'open.notice.failed.text': 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
   'open.notice.busy': 'Der Dienst ist überlastet',
   'open.notice.busy.text': 'Versuchen Sie es in {time} erneut. Ein erneuter Versuch verbraucht keinen Aufruf.',
   'open.notice.cleared': 'Die Seite zeigt die Nachricht nicht mehr an',
   'open.notice.cleared.text': 'Weil Sie die Seite verlassen haben, wird die Nachricht nicht mehr angezeigt.',
   'open.notice.timed_out': 'Die Anzeigezeit ist abgelaufen',
   'open.notice.timed_out.text':
-    'Die Nachricht war {time} lang auf dem Bildschirm, deshalb hat die Seite sie gelöscht. Das schützt die Nachricht, falls Sie vom Gerät weggehen.',
+    'Die Nachricht war {time} lang auf dem Bildschirm, deshalb hat die Seite sie geschlossen. Das schützt die Nachricht, falls Sie vom Gerät weggehen.',
   'open.chip.burned': 'Ohne Öffnen gelöscht',
   'open.notice.burned': 'Sie haben die Nachricht gelöscht',
   'open.notice.burned.text': 'Niemand kann sie mehr öffnen, auch Sie nicht.',

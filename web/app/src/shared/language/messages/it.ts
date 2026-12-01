@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Riprova',
   'app.crashed': 'Si è verificato un errore nella pagina. Ricaricala.',
+  'app.crashed.reopen': 'Si è verificato un errore nella pagina. Riapri il link del messaggio.',
   'start.failed': 'Non è stato possibile avviare la pagina. Controlla la connessione e riprova.',
   'start.failed.reopen': 'Non è stato possibile avviare la pagina. Controlla la connessione e riapri il link.',
 
@@ -92,7 +93,7 @@ export const messages: Catalog = {
     'Un server MCP. Il piano è pronto, il codice ancora no. Se ti serve un server MCP, scrivilo nelle Discussions su GitHub.',
   'agents.missing.link': 'Discussions',
   'agents.markdown':
-    'Lo stesso contenuto è disponibile anche in Markdown su /agents.md, così gli agenti possono leggerlo senza browser.',
+    'Lo stesso contenuto è disponibile anche in Markdown su {link}, così gli agenti possono leggerlo senza browser.',
   'action.copy': 'Copia',
   'count.day': { one: '{count}\u{A0}giorno', other: '{count}\u{A0}giorni' },
   'count.attempt': { one: '{count}\u{A0}tentativo', other: '{count}\u{A0}tentativi' },
@@ -116,7 +117,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'Manutenzione in corso',
   'maintenance.title': 'Torniamo tra poco',
   'maintenance.lead': 'Nylzo è temporaneamente non disponibile per manutenzione.',
-  'maintenance.reload': 'Ricarichiamo la pagina ogni {seconds}\u{A0}secondi.',
+  'maintenance.reload':
+    'Quando la manutenzione sarà finita, ricarica la pagina. Per leggere un messaggio, riapri il link che hai ricevuto.',
   'maintenance.retry': 'Riprova ora',
   'maintenance.encrypted': 'I messaggi restano cifrati sul server.',
   'maintenance.expiry': 'Durante la manutenzione la validità dei messaggi continua a scorrere.',
@@ -204,17 +206,20 @@ export const messages: Catalog = {
   'sent.first_opened': 'Prima apertura: {time}',
   'sent.until': 'Scadenza: {time}',
   'sent.opens': 'Aperture: {used} di {max}',
-  'sent.unknown':
-    'Il server non ha trovato il messaggio. Potrebbe essere già concluso. «Svuota l’elenco» rimuove la voce.',
+  'sent.unknown': 'Il server non ha trovato il messaggio. Potrebbe essere già concluso.',
+  'sent.forget': 'Rimuovi dall’elenco',
+  'sent.forget.title': 'Rimuovere il messaggio dall’elenco?',
+  'sent.forget.confirm': 'Se il messaggio è ancora attivo, non potrà più essere annullato da qui.',
   'sent.failed': 'Impossibile caricare lo stato. Controlla la connessione e riprova.',
   'sent.cancel': 'Annulla messaggio',
   'sent.cancel.confirm': 'Dopo l’annullamento nessuno potrà più aprire il messaggio.',
-  'sent.cancel.yes': 'Sì, annulla',
   'sent.cancel.no': 'Mantieni',
   'sent.cancelled': 'Il messaggio è stato annullato.',
+  'sent.cancel.failed': 'Impossibile annullare il messaggio. Controlla la connessione e riprova.',
+  'sent.cancel.retry_later': 'Impossibile annullare il messaggio, il servizio è sovraccarico. Riprova tra {time}.',
+  'sent.cancel.ended': 'Non è stato più possibile annullarlo: il messaggio si è concluso nel frattempo.',
   'sent.forget_all': 'Svuota l’elenco',
   'sent.forget_all.confirm': 'I messaggi dell’elenco non potranno più essere annullati da qui.',
-  'sent.forget_all.yes': 'Sì, svuota',
   'sent.keep': 'Mantieni',
   'sent.unavailable.title': 'Qui non è possibile salvare l’elenco dei messaggi inviati',
   'sent.empty.title': 'Qui non c’è ancora niente',
@@ -252,8 +257,8 @@ export const messages: Catalog = {
     'L’ultima volta questo dispositivo non è riuscito a elaborare la password. Se succede di nuovo, apri il link su un altro dispositivo.',
   'read.rejected.wrong': 'Password errata. Il messaggio non è stato aperto. Hai ancora {attempts}.',
   'read.rejected.wait': 'Password errata. Puoi riprovare tra {time}.',
-  'read.rejected.malformed': 'La password contiene caratteri non validi.',
-  'read.rejected.long': 'La password è troppo lunga.',
+  'read.rejected.malformed': 'La password contiene caratteri non validi. Incollala di nuovo.',
+  'read.rejected.long': 'La password è troppo lunga. Incolla solo la password del mittente.',
   'read.delete': 'Elimina senza aprire',
   'read.delete.rest': 'Elimina messaggio',
   'read.delete.rest.short': 'Elimina',
@@ -262,7 +267,7 @@ export const messages: Catalog = {
   'read.terms': 'Mostrando il messaggio accetti i {link}.',
   'read.copy_failed': 'Copia non riuscita. Seleziona il testo del messaggio e copialo a mano.',
   'read.delete.confirm': 'Poi nessuno potrà più aprire il messaggio, nemmeno tu.',
-  'read.delete.yes': 'Sì, elimina',
+  'read.delete.yes': 'Elimina messaggio',
   'read.delete.no': 'Non eliminare',
   'read.deleted_rest': 'Le aperture rimanenti sono state eliminate.',
   'read.delete.failed': 'Impossibile eliminare il messaggio. Riprova.',
@@ -285,7 +290,8 @@ export const messages: Catalog = {
   'revealed.file': 'Allegato',
   'revealed.file.unchecked':
     'L’allegato è cifrato, quindi Nylzo non può controllarlo con un antivirus. Scarica solo file di mittenti di cui ti fidi.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Scaricare un allegato da un mittente non verificato?',
+  'revealed.confirm.text':
     'Qualsiasi file può contenere codice dannoso, anche un PDF, un documento o un’immagine. Scaricalo solo se ti fidi del mittente.',
   'revealed.confirm.extension': 'Estensione del file:',
   'revealed.confirm.none': 'Il file non ha estensione.',
@@ -294,8 +300,8 @@ export const messages: Catalog = {
   'revealed.history': 'Il link rimane nella cronologia del browser finché ci sono aperture disponibili',
   'revealed.hidden':
     'Caratteri nascosti o che cambiano la direzione del testo: {count}. Li mostriamo come codici, ad esempio U+202E, perché a causa loro il testo sullo schermo può apparire diverso da come lo copi.',
-  'revealed.hidden.confirm':
-    'Il testo contiene caratteri nascosti o che cambiano la direzione del testo. La copia li conserva esattamente come li ha scritti il mittente. Copiare comunque?',
+  'revealed.hidden.confirm': 'Copiare anche i caratteri nascosti?',
+  'revealed.hidden.confirm.text': 'La copia li conserva esattamente come li ha scritti il mittente.',
   'revealed.hidden.copy': 'Copia comunque',
   'revealed.hidden.keep': 'Non copiare',
 
@@ -366,13 +372,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype e golangci-lint, test del protocollo e di ciò che promettiamo e un test dei dati di un server rubato. Ogni commit nel branch principale è firmato.',
   'transparency.checks.ai.title': 'Controlli con agenti AI',
   'transparency.checks.ai':
-    'Agenti AI hanno esaminato il codice in cinque controlli di sicurezza approfonditi: il 25\u{A0}ottobre, il 1º\u{A0}novembre, il 7\u{A0}novembre (web e server) e l’8\u{A0}novembre\u{A0}2026 (repository). I problemi trovati sono stati corretti e descritti su GitHub.',
+    'Agenti AI hanno esaminato il codice in cinque controlli di sicurezza approfonditi: il 25\u{A0}ottobre, il 1º\u{A0}novembre, il 7\u{A0}novembre (web e server) e l’8\u{A0}novembre\u{A0}2026 (repository). I problemi trovati sono stati corretti in {link}.',
+  'transparency.checks.ai.link': 'pull request su GitHub',
   'transparency.checks.watch.title': 'Monitoraggio di nylzo.com',
   'transparency.checks.watch':
     'Ogni 30\u{A0}minuti confronto del codice del sito con la release firmata. In caso di differenza: manutenzione automatica, distacco tramite firewall cloud e segnalazione dell’incidente. Ogni ora un processo automatico crea un messaggio di prova, lo legge e lo fa eliminare.',
   'transparency.checks.ratings.title': 'Valutazioni del progetto',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (valutazione automatica), OpenSSF Best Practices (autovalutazione) e A+ su securityheaders.com e su Mozilla Observatory. I link sono nel README.',
+    'OpenSSF Scorecard (valutazione automatica), OpenSSF Best Practices (autovalutazione) e A+ su securityheaders.com e su Mozilla Observatory. I link sono nel {link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Cosa vedono gli altri',
   'transparency.others.hosting.title': 'Hosting e proxy',
   'transparency.others.hosting':
@@ -402,7 +410,7 @@ export const messages: Catalog = {
   'transparency.limits.create': 'Nuovi messaggi da un indirizzo',
   'transparency.limits.create.value': '{hour} all’ora, {day} al giorno',
   'transparency.limits.read': 'Letture da un indirizzo',
-  'transparency.limits.read.value': '{hour} richieste all’ora',
+  'transparency.limits.read.value': { one: '{count}\u{A0}richiesta all’ora', other: '{count}\u{A0}richieste all’ora' },
   'transparency.limits.global': 'Nuovi messaggi in totale al giorno',
   'transparency.limits.global.value':
     '{max}; dalla metà in poi con un calcolo contro il sovraccarico del servizio, che si allunga man mano che il limite si riempie',
@@ -540,10 +548,11 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Nascondi password',
   'open.passphrase.empty': 'Inserisci la password ricevuta dal mittente.',
   'open.chip.expires': 'Scadenza: {time}',
+  'open.chip.passphrase': 'Protetto da password',
   'open.chip.opens': { one: 'Resta {count}\u{A0}apertura', other: 'Restano {count}\u{A0}aperture' },
   'open.chip.now': 'Aperto ora',
   'open.chip.last': 'Ultima apertura',
-  'open.chip.clears': 'Eliminazione tra {time}',
+  'open.chip.clears': 'Sparisce dallo schermo tra {time}',
   'open.chip.first_opened': 'Prima apertura: {time}',
   'open.chip.ended': 'Terminato: {time}',
   'open.step.derive.label': 'Chiave',
@@ -554,7 +563,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'viene conteggiata un’apertura',
   'open.step.download.label': 'Download',
   'open.step.download.title': 'Scarichiamo il messaggio cifrato',
-  'open.step.download.detail': 'la chiave resta solo da te',
+  'open.step.download.detail': 'la chiave non viene inviata al server',
   'open.step.decrypt.label': 'Decifratura',
   'open.step.decrypt.title': 'Decifriamo',
   'open.step.decrypt.detail': 'e verifichiamo che nessuno abbia modificato il messaggio',
@@ -570,7 +579,8 @@ export const messages: Catalog = {
   'open.notice.cancelled': 'Il mittente ha annullato il messaggio',
   'open.notice.cancelled.text': 'Nessuno potrà più aprirlo. Se ti serve ancora, chiedi al mittente un nuovo link.',
   'open.notice.deleted': 'Il messaggio è stato eliminato',
-  'open.notice.deleted.text': 'Lo ha eliminato il destinatario o lo ha rimosso il gestore.',
+  'open.notice.deleted.text':
+    'Lo ha eliminato il destinatario o lo ha rimosso il gestore. Se ti serve ancora, chiedi al mittente un nuovo link.',
   'open.notice.lost': 'Il server non può più aprire questo messaggio',
   'open.notice.lost.text':
     'Il server ha perso la sua chiave, di solito durante un riavvio. Nessuno potrà più aprirlo. Chiedi al mittente di inviarlo di nuovo.',
@@ -597,16 +607,16 @@ export const messages: Catalog = {
     'La pagina conserva la chiave solo in memoria, quindi l’ha dimenticata quando è stata ricaricata. Apri di nuovo il link. Completando l’apertura non ne consumi un’altra.',
   'open.notice.tampered': 'Il messaggio non si può aprire in sicurezza',
   'open.notice.tampered.text':
-    'Il server o la connessione hanno restituito dati diversi da quelli creati dal mittente.',
-  'open.notice.failed': 'Qualcosa è andato storto',
-  'open.notice.failed.text': 'Impossibile caricare il messaggio. Riprova.',
+    'Il server o la connessione hanno restituito dati diversi da quelli creati dal mittente. Avvisa il mittente e chiedigli un nuovo link.',
+  'open.notice.failed': 'Impossibile caricare il messaggio',
+  'open.notice.failed.text': 'Controlla la connessione e riprova.',
   'open.notice.busy': 'Il servizio è sovraccarico',
   'open.notice.busy.text': 'Riprova tra {time}. Riprovare non consuma aperture.',
   'open.notice.cleared': 'La pagina non mostra più il messaggio',
   'open.notice.cleared.text': 'Hai lasciato la pagina, quindi il messaggio non viene più mostrato.',
   'open.notice.timed_out': 'Il tempo di visualizzazione è scaduto',
   'open.notice.timed_out.text':
-    'Il messaggio è rimasto sullo schermo per {time}, quindi la pagina lo ha eliminato. Così il messaggio è protetto nel caso ti allontani dal dispositivo.',
+    'Il messaggio è rimasto sullo schermo per {time}, quindi la pagina lo ha chiuso. Così il messaggio è protetto nel caso ti allontani dal dispositivo.',
   'open.chip.burned': 'Eliminato senza apertura',
   'open.notice.burned': 'Hai eliminato il messaggio',
   'open.notice.burned.text': 'Nessuno potrà più aprirlo, nemmeno tu.',

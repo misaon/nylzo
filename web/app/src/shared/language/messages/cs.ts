@@ -3,6 +3,7 @@ import type { CatalogShape } from '../catalog.ts';
 export const messages = {
   'action.retry': 'Zkusit znovu',
   'app.crashed': 'Stránka narazila na chybu. Načtěte ji znovu.',
+  'app.crashed.reopen': 'Stránka narazila na chybu. Otevřete odkaz na zprávu znovu.',
   'start.failed': 'Stránku se nepodařilo spustit. Zkontrolujte připojení a\u{A0}zkuste to znovu.',
   'start.failed.reopen': 'Stránku se nepodařilo spustit. Zkontrolujte připojení a\u{A0}otevřete odkaz znovu.',
 
@@ -84,7 +85,7 @@ export const messages = {
     'MCP server. Plán je hotový, kód zatím ne. Pokud MCP server potřebujete, napište do Diskuzí na GitHubu.',
   'agents.missing.link': 'Diskuze',
   'agents.markdown':
-    'Stejný obsah je k\u{A0}dispozici i\u{A0}v\u{A0}Markdownu na /agents.md, aby ho agenti přečetli bez prohlížeče.',
+    'Stejný obsah je k\u{A0}dispozici i\u{A0}v\u{A0}Markdownu na {link}, aby ho agenti přečetli bez prohlížeče.',
   'action.copy': 'Zkopírovat',
   'count.day': { one: '{count}\u{A0}den', few: '{count}\u{A0}dny', other: '{count}\u{A0}dní' },
   'count.attempt': { one: '{count}\u{A0}pokus', few: '{count}\u{A0}pokusy', other: '{count}\u{A0}pokusů' },
@@ -108,7 +109,8 @@ export const messages = {
   'maintenance.badge': 'Probíhá údržba',
   'maintenance.title': 'Za chvíli jsme zpět',
   'maintenance.lead': 'Nylzo je kvůli údržbě dočasně nedostupné.',
-  'maintenance.reload': 'Stránku znovu načteme každých {seconds}\u{A0}sekund.',
+  'maintenance.reload':
+    'Až údržba skončí, načtěte stránku znovu. Zprávu otevřete znovu z\u{A0}odkazu, který jste dostali.',
   'maintenance.retry': 'Zkusit hned',
   'maintenance.encrypted': 'Zprávy zůstávají na serveru zašifrované.',
   'maintenance.expiry': 'Během údržby se platnost zpráv nezastavuje.',
@@ -193,16 +195,20 @@ export const messages = {
   'sent.first_opened': 'První otevření {time}',
   'sent.until': 'Platí do {time}',
   'sent.opens': 'Otevřeno {used} z\u{A0}{max}',
-  'sent.unknown': 'Server zprávu nenašel. Mohla už skončit. Záznam odstraníte tlačítkem „Vymazat seznam“.',
+  'sent.unknown': 'Server zprávu nenašel. Mohla už skončit.',
+  'sent.forget': 'Odebrat ze seznamu',
+  'sent.forget.title': 'Odebrat zprávu ze seznamu?',
+  'sent.forget.confirm': 'Pokud zpráva ještě platí, odtud ji už nepůjde zrušit.',
   'sent.failed': 'Stav se nepodařilo načíst. Zkontrolujte připojení a\u{A0}zkuste to znovu.',
   'sent.cancel': 'Zrušit zprávu',
   'sent.cancel.confirm': 'Po zrušení zprávu už nikdo neotevře.',
-  'sent.cancel.yes': 'Ano, zrušit',
   'sent.cancel.no': 'Ponechat',
   'sent.cancelled': 'Zpráva je zrušená.',
+  'sent.cancel.failed': 'Zprávu se nepodařilo zrušit. Zkontrolujte připojení a\u{A0}zkuste to znovu.',
+  'sent.cancel.retry_later': 'Zprávu se nepodařilo zrušit, služba je přetížená. Zkuste to za {time}.',
+  'sent.cancel.ended': 'Zrušit už nešlo, zpráva mezitím skončila.',
   'sent.forget_all': 'Vymazat seznam',
   'sent.forget_all.confirm': 'Zprávy ze seznamu odtud už nepůjde zrušit.',
-  'sent.forget_all.yes': 'Ano, vymazat',
   'sent.keep': 'Ponechat',
   'sent.unavailable.title': 'Seznam odeslaných zpráv tu nejde uložit',
   'sent.empty.title': 'Zatím tu nic není',
@@ -240,8 +246,8 @@ export const messages = {
     'Minule se na tomto zařízení nepodařilo heslo zpracovat. Pokud se to opakuje, otevřete odkaz na jiném zařízení.',
   'read.rejected.wrong': 'Heslo nesedí. Zpráva zůstala neotevřená. Ještě {attempts}.',
   'read.rejected.wait': 'Heslo nesedí. Další pokus je možný za {time}.',
-  'read.rejected.malformed': 'Heslo obsahuje neplatné znaky.',
-  'read.rejected.long': 'Heslo je příliš dlouhé.',
+  'read.rejected.malformed': 'Heslo obsahuje neplatné znaky. Vložte ho znovu.',
+  'read.rejected.long': 'Heslo je příliš dlouhé. Vložte jen heslo od odesílatele.',
   'read.delete': 'Smazat bez otevření',
   'read.delete.rest': 'Smazat zprávu',
   'read.delete.rest.short': 'Smazat',
@@ -250,7 +256,7 @@ export const messages = {
   'read.terms': 'Zobrazením zprávy souhlasíte s\u{A0}{link}.',
   'read.copy_failed': 'Zkopírovat se nepodařilo. Označte text zprávy a\u{A0}zkopírujte ho ručně.',
   'read.delete.confirm': 'Zprávu pak už nikdo neotevře, ani vy.',
-  'read.delete.yes': 'Ano, smazat',
+  'read.delete.yes': 'Smazat zprávu',
   'read.delete.no': 'Nemazat',
   'read.deleted_rest': 'Zbývající otevření jsou smazaná.',
   'read.delete.failed': 'Zprávu se nepodařilo smazat. Zkuste to znovu.',
@@ -272,7 +278,8 @@ export const messages = {
   'revealed.file': 'Příloha',
   'revealed.file.unchecked':
     'Nylzo šifrovanou přílohu nemůže prověřit antivirem. Stahujte jen od odesílatelů, kterým věříte.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Stáhnout přílohu od neověřeného odesílatele?',
+  'revealed.confirm.text':
     'Škodlivý kód může nést každý soubor, i\u{A0}PDF, dokument nebo obrázek. Stáhněte ho, jen pokud odesílateli věříte.',
   'revealed.confirm.extension': 'Přípona souboru:',
   'revealed.confirm.none': 'Soubor nemá příponu.',
@@ -281,8 +288,8 @@ export const messages = {
   'revealed.history': 'Odkaz zůstane v\u{A0}historii prohlížeče, dokud zbývají otevření',
   'revealed.hidden':
     'Skryté znaky nebo znaky měnící směr textu: {count}. Zobrazujeme je jako kódy, například U+202E, protože kvůli nim může text na obrazovce vypadat jinak, než jak ho zkopírujete.',
-  'revealed.hidden.confirm':
-    'Text obsahuje skryté znaky nebo znaky měnící směr textu. Kopie je zachová přesně tak, jak je odesílatel napsal. Přesto zkopírovat?',
+  'revealed.hidden.confirm': 'Zkopírovat i\u{A0}skryté znaky?',
+  'revealed.hidden.confirm.text': 'Kopie je zachová přesně tak, jak je odesílatel napsal.',
   'revealed.hidden.copy': 'Přesto zkopírovat',
   'revealed.hidden.keep': 'Nekopírovat',
 
@@ -352,13 +359,15 @@ export const messages = {
     'CodeQL, govulncheck, OSV-Scanner, Grype a\u{A0}golangci-lint, testy protokolu a\u{A0}toho, co slibujeme, a\u{A0}test dat z\u{A0}ukradeného serveru. Každý commit v\u{A0}hlavní větvi je podepsaný.',
   'transparency.checks.ai.title': 'Kontroly s\u{A0}agenty AI',
   'transparency.checks.ai':
-    'Agenti AI prověřili kód v\u{A0}pěti hloubkových bezpečnostních kontrolách: 25.\u{A0}10., 1.\u{A0}11., 7.\u{A0}11. (web i\u{A0}server) a\u{A0}8.\u{A0}11.\u{A0}2026 (repozitář). Nálezy jsou opravené a\u{A0}popsané na GitHubu.',
+    'Agenti AI prověřili kód v\u{A0}pěti hloubkových bezpečnostních kontrolách: 25.\u{A0}10., 1.\u{A0}11., 7.\u{A0}11. (web i\u{A0}server) a\u{A0}8.\u{A0}11.\u{A0}2026 (repozitář). Nálezy jsou opravené v\u{A0}{link}.',
+  'transparency.checks.ai.link': 'pull requestech na GitHubu',
   'transparency.checks.watch.title': 'Hlídání nylzo.com',
   'transparency.checks.watch':
     'Každých 30\u{A0}minut porovnání kódu webu s\u{A0}podepsaným vydáním. Při odchylce automatická údržba, odpojení cloudovým firewallem a\u{A0}hlášení incidentu. Každou hodinu zkušební zpráva, kterou automat vytvoří, přečte a\u{A0}nechá smazat.',
   'transparency.checks.ratings.title': 'Hodnocení projektu',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (automatické hodnocení), OpenSSF Best Practices (vlastní hodnocení) a\u{A0}A+ na securityheaders.com i\u{A0}v\u{A0}Mozilla Observatory. Odkazy jsou v\u{A0}README.',
+    'OpenSSF Scorecard (automatické hodnocení), OpenSSF Best Practices (vlastní hodnocení) a\u{A0}A+ na securityheaders.com i\u{A0}v\u{A0}Mozilla Observatory. Odkazy jsou v\u{A0}{link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Co vidí ostatní',
   'transparency.others.hosting.title': 'Hosting a\u{A0}proxy',
   'transparency.others.hosting':
@@ -388,7 +397,11 @@ export const messages = {
   'transparency.limits.create': 'Nové zprávy z\u{A0}jedné adresy',
   'transparency.limits.create.value': '{hour} za hodinu, {day} za den',
   'transparency.limits.read': 'Čtení z\u{A0}jedné adresy',
-  'transparency.limits.read.value': '{hour} požadavků za hodinu',
+  'transparency.limits.read.value': {
+    one: '{count}\u{A0}požadavek za hodinu',
+    few: '{count}\u{A0}požadavky za hodinu',
+    other: '{count}\u{A0}požadavků za hodinu',
+  },
   'transparency.limits.global': 'Nové zprávy celkem za den',
   'transparency.limits.global.value':
     '{max}, od poloviny s\u{A0}výpočtem proti zahlcení služby, který se prodlužuje, jak se limit plní',
@@ -528,6 +541,7 @@ export const messages = {
   'open.passphrase.hide': 'Skrýt heslo',
   'open.passphrase.empty': 'Zadejte heslo od odesílatele.',
   'open.chip.expires': 'Platí do {time}',
+  'open.chip.passphrase': 'Chráněno heslem',
   'open.chip.opens': {
     one: 'Zbývá {count} otevření',
     few: 'Zbývají {count} otevření',
@@ -535,7 +549,7 @@ export const messages = {
   },
   'open.chip.now': 'Otevřeno teď',
   'open.chip.last': 'Poslední otevření',
-  'open.chip.clears': 'Smaže se za {time}',
+  'open.chip.clears': 'Zmizí z\u{A0}obrazovky za {time}',
   'open.chip.first_opened': 'Poprvé otevřena {time}',
   'open.chip.ended': 'Skončila {time}',
   'open.step.derive.label': 'Klíč',
@@ -546,7 +560,7 @@ export const messages = {
   'open.step.claim.detail': 'započítá se jedno otevření',
   'open.step.download.label': 'Stažení',
   'open.step.download.title': 'Stahujeme zašifrovanou zprávu',
-  'open.step.download.detail': 'klíč zůstává jen u\u{A0}vás',
+  'open.step.download.detail': 'klíč se na server neposílá',
   'open.step.decrypt.label': 'Dešifrování',
   'open.step.decrypt.title': 'Dešifrujeme',
   'open.step.decrypt.detail': 'a\u{A0}ověřujeme, že zprávu nikdo nezměnil',
@@ -563,7 +577,8 @@ export const messages = {
   'open.notice.cancelled.text':
     'Zprávu už nikdo neotevře. Pokud ji stále potřebujete, požádejte odesílatele o\u{A0}nový odkaz.',
   'open.notice.deleted': 'Zpráva byla smazána',
-  'open.notice.deleted.text': 'Smazal ji příjemce, nebo ji odstranil provozovatel.',
+  'open.notice.deleted.text':
+    'Smazal ji příjemce, nebo ji odstranil provozovatel. Pokud ji stále potřebujete, požádejte odesílatele o\u{A0}nový odkaz.',
   'open.notice.lost': 'Server už tuto zprávu neotevře',
   'open.notice.lost.text':
     'Server ztratil její klíč, nejčastěji při restartu. Zprávu už nikdo neotevře. Požádejte odesílatele, ať ji pošle znovu.',
@@ -589,16 +604,17 @@ export const messages = {
   'open.notice.reopen.text':
     'Stránka uchovává klíč jen v\u{A0}paměti, takže ho po obnovení stránky zapomněla. Otevřete odkaz znovu. Když otevření dokončíte, další otevření se nespotřebuje.',
   'open.notice.tampered': 'Zprávu nejde bezpečně otevřít',
-  'open.notice.tampered.text': 'Server nebo spojení vrátilo jiná data, než odesílatel vytvořil.',
-  'open.notice.failed': 'Něco se pokazilo',
-  'open.notice.failed.text': 'Zprávu se nepodařilo načíst. Zkuste to znovu.',
+  'open.notice.tampered.text':
+    'Server nebo spojení vrátilo jiná data, než odesílatel vytvořil. Dejte vědět odesílateli a\u{A0}požádejte ho o\u{A0}nový odkaz.',
+  'open.notice.failed': 'Zprávu se nepodařilo načíst',
+  'open.notice.failed.text': 'Zkontrolujte připojení a\u{A0}zkuste to znovu.',
   'open.notice.busy': 'Služba je přetížená',
   'open.notice.busy.text': 'Zkuste to za {time}. Opakovaným pokusem otevření nespotřebujete.',
   'open.notice.cleared': 'Stránka už zprávu neukazuje',
   'open.notice.cleared.text': 'Protože jste stránku opustili, zpráva se už nezobrazuje.',
   'open.notice.timed_out': 'Čas na zobrazení vypršel',
   'open.notice.timed_out.text':
-    'Zpráva byla na obrazovce {time}, a\u{A0}tak ji stránka smazala. Chrání to zprávu, kdybyste od zařízení odešli.',
+    'Zpráva byla na obrazovce {time}, a\u{A0}tak ji stránka zavřela. Chrání to zprávu, kdybyste od zařízení odešli.',
   'open.chip.burned': 'Smazáno bez otevření',
   'open.notice.burned': 'Zprávu jste smazali',
   'open.notice.burned.text': 'Už ji nikdo neotevře, ani vy.',

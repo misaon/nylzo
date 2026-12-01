@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Try again',
   'app.crashed': 'The page ran into an error. Reload it.',
+  'app.crashed.reopen': 'The page ran into an error. Open the message link again.',
   'start.failed': 'The page could not start. Check your connection and try again.',
   'start.failed.reopen': 'The page could not start. Check your connection and open the link again.',
 
@@ -86,8 +87,7 @@ export const messages: Catalog = {
   'agents.missing.text':
     'An MCP server. The plan is ready, the code is not. If you need an MCP server, say so in GitHub Discussions.',
   'agents.missing.link': 'Discussions',
-  'agents.markdown':
-    'The same content is available as Markdown at /agents.md, so agents can read it without a browser.',
+  'agents.markdown': 'The same content is available as Markdown at {link}, so agents can read it without a browser.',
   'action.copy': 'Copy',
   'count.day': { one: '{count}\u{A0}day', other: '{count}\u{A0}days' },
   'count.attempt': { one: '{count}\u{A0}attempt', other: '{count}\u{A0}attempts' },
@@ -111,7 +111,7 @@ export const messages: Catalog = {
   'maintenance.badge': 'Maintenance in progress',
   'maintenance.title': 'Back in a moment',
   'maintenance.lead': 'Nylzo is temporarily unavailable for maintenance.',
-  'maintenance.reload': 'We reload the page every {seconds} seconds.',
+  'maintenance.reload': 'When maintenance ends, reload the page. To read a message, open the link you received again.',
   'maintenance.retry': 'Try now',
   'maintenance.encrypted': 'Messages stay encrypted on the server.',
   'maintenance.expiry': 'Expiry times keep running during maintenance.',
@@ -197,16 +197,20 @@ export const messages: Catalog = {
   'sent.first_opened': 'First opened: {time}',
   'sent.until': 'Valid until {time}',
   'sent.opens': 'Opens: {used} of {max}',
-  'sent.unknown': 'The server did not find the message. It may have ended. “Clear the list” removes the entry.',
+  'sent.unknown': 'The server did not find the message. It may have ended.',
+  'sent.forget': 'Remove from the list',
+  'sent.forget.title': 'Remove the message from the list?',
+  'sent.forget.confirm': 'If the message is still live, you will not be able to cancel it from here.',
   'sent.failed': 'The status could not be loaded. Check the connection and try again.',
   'sent.cancel': 'Cancel message',
   'sent.cancel.confirm': 'Once cancelled, nobody can open the message.',
-  'sent.cancel.yes': 'Yes, cancel',
   'sent.cancel.no': 'Keep it',
   'sent.cancelled': 'The message is cancelled.',
+  'sent.cancel.failed': 'The message could not be cancelled. Check the connection and try again.',
+  'sent.cancel.retry_later': 'The message could not be cancelled because the service is busy. Try again in {time}.',
+  'sent.cancel.ended': 'The message ended before it could be cancelled.',
   'sent.forget_all': 'Clear the list',
   'sent.forget_all.confirm': 'You will not be able to cancel these messages from here.',
-  'sent.forget_all.yes': 'Yes, clear',
   'sent.keep': 'Keep',
   'sent.unavailable.title': 'The sent list cannot be saved here',
   'sent.empty.title': 'Nothing here yet',
@@ -243,8 +247,8 @@ export const messages: Catalog = {
     'This device could not process the passphrase last time. If it happens again, open the link on another device.',
   'read.rejected.wrong': 'Wrong passphrase. The message stays unopened. {attempts} left.',
   'read.rejected.wait': 'Wrong passphrase. You can try again in {time}.',
-  'read.rejected.malformed': 'The passphrase contains invalid characters.',
-  'read.rejected.long': 'The passphrase is too long.',
+  'read.rejected.malformed': 'The passphrase contains invalid characters. Paste it again.',
+  'read.rejected.long': 'The passphrase is too long. Paste only the passphrase from the sender.',
   'read.delete': 'Delete without opening',
   'read.delete.rest': 'Delete message',
   'read.delete.rest.short': 'Delete',
@@ -253,7 +257,7 @@ export const messages: Catalog = {
   'read.terms': 'By showing the message you agree to the {link}.',
   'read.copy_failed': 'Copying failed. Select the message text and copy it by hand.',
   'read.delete.confirm': 'After that nobody can open it, you included.',
-  'read.delete.yes': 'Yes, delete',
+  'read.delete.yes': 'Delete message',
   'read.delete.no': 'Do not delete',
   'read.deleted_rest': 'The remaining opens are deleted.',
   'read.delete.failed': 'The message could not be deleted. Try again.',
@@ -275,7 +279,8 @@ export const messages: Catalog = {
   'revealed.file': 'Attachment',
   'revealed.file.unchecked':
     'The attachment is encrypted, so Nylzo cannot scan it for viruses. Download files only from senders you trust.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Download an attachment from an unverified sender?',
+  'revealed.confirm.text':
     'Any file can carry malware, even a PDF, a document or an image. Download it only if you trust the sender.',
   'revealed.confirm.extension': 'File extension:',
   'revealed.confirm.none': 'The file has no extension.',
@@ -284,8 +289,8 @@ export const messages: Catalog = {
   'revealed.history': 'The link stays in your browser history while opens remain',
   'revealed.hidden':
     'Hidden or direction-changing characters in the text: {count}. They are shown as codes such as U+202E, because they can make the text look different from what a copy contains.',
-  'revealed.hidden.confirm':
-    'The text contains hidden or direction-changing characters. A copy keeps them exactly as the sender wrote them. Copy it anyway?',
+  'revealed.hidden.confirm': 'Copy the hidden characters too?',
+  'revealed.hidden.confirm.text': 'A copy keeps them exactly as the sender wrote them.',
   'revealed.hidden.copy': 'Copy anyway',
   'revealed.hidden.keep': 'Do not copy',
 
@@ -356,13 +361,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype and golangci-lint, tests of the protocol and of what we promise, and a stolen-server data test. Every commit on the main branch is signed.',
   'transparency.checks.ai.title': 'Reviews with AI agents',
   'transparency.checks.ai':
-    'AI agents examined the code in five in-depth security reviews: 25 October, 1 November, 7 November (web and server) and 8 November 2026 (repository). The findings are fixed and documented on GitHub.',
+    'AI agents examined the code in five in-depth security reviews: 25 October, 1 November, 7 November (web and server) and 8 November 2026 (repository). The findings are fixed in {link}.',
+  'transparency.checks.ai.link': 'pull requests on GitHub',
   'transparency.checks.watch.title': 'Watching nylzo.com',
   'transparency.checks.watch':
     'Every 30 minutes the site code is compared with the signed release. On a difference: automatic maintenance, a cloud firewall cut-off and an incident report. Every hour a job creates, reads and spends a test message.',
   'transparency.checks.ratings.title': 'Project ratings',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (automated rating), OpenSSF Best Practices (self-assessment) and A+ on securityheaders.com and in Mozilla Observatory. The links are in the README.',
+    'OpenSSF Scorecard (automated rating), OpenSSF Best Practices (self-assessment) and A+ on securityheaders.com and in Mozilla Observatory. The links are in the {link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'What others see',
   'transparency.others.hosting.title': 'Hosting and proxy',
   'transparency.others.hosting':
@@ -391,7 +398,7 @@ export const messages: Catalog = {
   'transparency.limits.create': 'New messages from one address',
   'transparency.limits.create.value': '{hour} per hour, {day} per day',
   'transparency.limits.read': 'Reads from one address',
-  'transparency.limits.read.value': '{hour} requests per hour',
+  'transparency.limits.read.value': { one: '{count}\u{A0}request per hour', other: '{count}\u{A0}requests per hour' },
   'transparency.limits.global': 'New messages in total per day',
   'transparency.limits.global.value':
     '{max}, from half of that with an anti-flooding check in the browser that takes longer as the cap fills',
@@ -529,10 +536,11 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Hide passphrase',
   'open.passphrase.empty': 'Enter the passphrase from the sender.',
   'open.chip.expires': 'Valid until {time}',
+  'open.chip.passphrase': 'Passphrase protected',
   'open.chip.opens': { one: '{count} open left', other: '{count} opens left' },
   'open.chip.now': 'Opened just now',
   'open.chip.last': 'Last open',
-  'open.chip.clears': 'Deleted in {time}',
+  'open.chip.clears': 'Off screen in {time}',
   'open.chip.first_opened': 'First opened {time}',
   'open.chip.ended': 'Ended {time}',
   'open.step.derive.label': 'Key',
@@ -543,7 +551,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'one open is counted',
   'open.step.download.label': 'Download',
   'open.step.download.title': 'Downloading the encrypted message',
-  'open.step.download.detail': 'the key stays only with you',
+  'open.step.download.detail': 'the key is not sent to the server',
   'open.step.decrypt.label': 'Decryption',
   'open.step.decrypt.title': 'Decrypting',
   'open.step.decrypt.detail': 'and checking that nobody changed the message',
@@ -559,7 +567,8 @@ export const messages: Catalog = {
   'open.notice.cancelled': 'The sender cancelled the message',
   'open.notice.cancelled.text': 'Nobody can open it now. If you still need it, ask the sender for a new link.',
   'open.notice.deleted': 'The message was deleted',
-  'open.notice.deleted.text': 'The recipient deleted it, or the operator removed it.',
+  'open.notice.deleted.text':
+    'The recipient deleted it, or the operator removed it. If you still need it, ask the sender for a new link.',
   'open.notice.lost': 'The server can no longer open this message',
   'open.notice.lost.text':
     'The server lost the key to it, usually in a restart. Nobody can open it now. Ask the sender to send it again.',
@@ -584,16 +593,17 @@ export const messages: Catalog = {
   'open.notice.reopen.text':
     'This page keeps the key only in memory, so the reload forgot it. Open the link again. Finishing does not use another open.',
   'open.notice.tampered': 'The message cannot be opened safely',
-  'open.notice.tampered.text': 'The server or the connection returned other data than the sender created.',
-  'open.notice.failed': 'Something went wrong',
-  'open.notice.failed.text': 'The message could not be loaded. Try again.',
+  'open.notice.tampered.text':
+    'The server or the connection returned other data than the sender created. Tell the sender and ask for a new link.',
+  'open.notice.failed': 'The message could not be loaded',
+  'open.notice.failed.text': 'Check your connection and try again.',
   'open.notice.busy': 'The service is busy',
   'open.notice.busy.text': 'Try again in {time}. Trying again does not use up an open.',
   'open.notice.cleared': 'This page no longer shows the message',
   'open.notice.cleared.text': 'You left the page, so it no longer shows the message.',
   'open.notice.timed_out': 'Time to view is up',
   'open.notice.timed_out.text':
-    'The message was on screen for {time}, so the page deleted it. This protects it in case you walk away from the device.',
+    'The message was on screen for {time}, so the page closed it. This protects it in case you walk away from the device.',
   'open.chip.burned': 'Deleted without opening',
   'open.notice.burned': 'You deleted the message',
   'open.notice.burned.text': 'Nobody can open it now, you included.',

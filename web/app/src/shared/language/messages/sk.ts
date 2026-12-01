@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Skúsiť znova',
   'app.crashed': 'Na stránke nastala chyba. Načítajte ju znova.',
+  'app.crashed.reopen': 'Na stránke nastala chyba. Otvorte odkaz na správu znova.',
   'start.failed': 'Stránku sa nepodarilo spustiť. Skontrolujte pripojenie a\u{A0}skúste to znova.',
   'start.failed.reopen': 'Stránku sa nepodarilo spustiť. Skontrolujte pripojenie a\u{A0}otvorte odkaz znova.',
 
@@ -85,7 +86,7 @@ export const messages: Catalog = {
     'MCP server. Plán je hotový, kód zatiaľ nie. Ak MCP server potrebujete, napíšte do Discussions na GitHube.',
   'agents.missing.link': 'Discussions',
   'agents.markdown':
-    'Rovnaký obsah je k\u{A0}dispozícii aj v\u{A0}Markdowne na /agents.md, aby ho agenti prečítali bez prehliadača.',
+    'Rovnaký obsah je k\u{A0}dispozícii aj v\u{A0}Markdowne na {link}, aby ho agenti prečítali bez prehliadača.',
   'action.copy': 'Skopírovať',
   'count.day': { one: '{count}\u{A0}deň', few: '{count}\u{A0}dni', other: '{count}\u{A0}dní' },
   'count.attempt': { one: '{count}\u{A0}pokus', few: '{count}\u{A0}pokusy', other: '{count}\u{A0}pokusov' },
@@ -109,7 +110,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'Prebieha údržba',
   'maintenance.title': 'O\u{A0}chvíľu sme späť',
   'maintenance.lead': 'Nylzo je pre údržbu dočasne nedostupné.',
-  'maintenance.reload': 'Stránku znova načítame každých {seconds}\u{A0}sekúnd.',
+  'maintenance.reload':
+    'Keď údržba skončí, načítajte stránku znova. Správu otvorte znova z\u{A0}odkazu, ktorý ste dostali.',
   'maintenance.retry': 'Skúsiť hneď',
   'maintenance.encrypted': 'Správy zostávajú na serveri zašifrované.',
   'maintenance.expiry': 'Platnosť správ počas údržby plynie ďalej.',
@@ -195,16 +197,20 @@ export const messages: Catalog = {
   'sent.first_opened': 'Prvé otvorenie {time}',
   'sent.until': 'Platí do {time}',
   'sent.opens': 'Otvorené {used} z\u{A0}{max}',
-  'sent.unknown': 'Server správu nenašiel. Možno už skončila. Záznam odstránite tlačidlom „Vymazať zoznam“.',
+  'sent.unknown': 'Server správu nenašiel. Možno už skončila.',
+  'sent.forget': 'Odobrať zo zoznamu',
+  'sent.forget.title': 'Odobrať správu zo zoznamu?',
+  'sent.forget.confirm': 'Ak správa ešte platí, odtiaľto ju už nebude možné zrušiť.',
   'sent.failed': 'Stav sa nepodarilo načítať. Skontrolujte pripojenie a\u{A0}skúste to znova.',
   'sent.cancel': 'Zrušiť správu',
   'sent.cancel.confirm': 'Po zrušení už správu nikto neotvorí.',
-  'sent.cancel.yes': 'Áno, zrušiť',
   'sent.cancel.no': 'Ponechať',
   'sent.cancelled': 'Správa je zrušená.',
+  'sent.cancel.failed': 'Správu sa nepodarilo zrušiť. Skontrolujte pripojenie a\u{A0}skúste to znova.',
+  'sent.cancel.retry_later': 'Správu sa nepodarilo zrušiť, služba je preťažená. Skúste to znova o\u{A0}{time}.',
+  'sent.cancel.ended': 'Zrušiť už nešlo, správa medzitým skončila.',
   'sent.forget_all': 'Vymazať zoznam',
   'sent.forget_all.confirm': 'Správy zo zoznamu odtiaľto už nebude možné zrušiť.',
-  'sent.forget_all.yes': 'Áno, vymazať',
   'sent.keep': 'Ponechať',
   'sent.unavailable.title': 'Zoznam odoslaných správ sa tu nedá uložiť',
   'sent.empty.title': 'Zatiaľ tu nič nie je',
@@ -242,8 +248,8 @@ export const messages: Catalog = {
     'Minule sa v\u{A0}tomto zariadení nepodarilo heslo spracovať. Ak sa to opakuje, otvorte odkaz v\u{A0}inom zariadení.',
   'read.rejected.wrong': 'Heslo nie je správne. Správu ste zatiaľ neotvorili. Máte ešte {attempts}.',
   'read.rejected.wait': 'Heslo nie je správne. Ďalší pokus bude možný o\u{A0}{time}.',
-  'read.rejected.malformed': 'Heslo obsahuje neplatné znaky.',
-  'read.rejected.long': 'Heslo je príliš dlhé.',
+  'read.rejected.malformed': 'Heslo obsahuje neplatné znaky. Vložte ho znova.',
+  'read.rejected.long': 'Heslo je príliš dlhé. Vložte len heslo od odosielateľa.',
   'read.delete': 'Vymazať bez otvorenia',
   'read.delete.rest': 'Vymazať správu',
   'read.delete.rest.short': 'Vymazať',
@@ -252,7 +258,7 @@ export const messages: Catalog = {
   'read.terms': 'Zobrazením správy súhlasíte s\u{A0}{link}.',
   'read.copy_failed': 'Skopírovať sa nepodarilo. Označte text správy a\u{A0}skopírujte ho ručne.',
   'read.delete.confirm': 'Správu potom už nikto neotvorí, ani vy.',
-  'read.delete.yes': 'Áno, vymazať',
+  'read.delete.yes': 'Vymazať správu',
   'read.delete.no': 'Nevymazať',
   'read.deleted_rest': 'Zostávajúce otvorenia sú vymazané.',
   'read.delete.failed': 'Správu sa nepodarilo vymazať. Skúste to znova.',
@@ -275,7 +281,8 @@ export const messages: Catalog = {
   'revealed.file': 'Príloha',
   'revealed.file.unchecked':
     'Príloha je šifrovaná, takže ju Nylzo nemôže preveriť antivírusom. Sťahujte len súbory od odosielateľov, ktorým dôverujete.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Stiahnuť prílohu od neovereného odosielateľa?',
+  'revealed.confirm.text':
     'Škodlivý kód môže niesť každý súbor, aj PDF, dokument alebo obrázok. Stiahnite ho, len ak odosielateľovi dôverujete.',
   'revealed.confirm.extension': 'Prípona súboru:',
   'revealed.confirm.none': 'Súbor nemá príponu.',
@@ -284,8 +291,8 @@ export const messages: Catalog = {
   'revealed.history': 'Odkaz zostane v\u{A0}histórii prehliadača, kým zostávajú otvorenia',
   'revealed.hidden':
     'Skryté znaky alebo znaky meniace smer textu: {count}. Zobrazujeme ich ako kódy, napríklad U+202E, pretože pre ne môže text na obrazovke vyzerať inak ako to, čo skopírujete.',
-  'revealed.hidden.confirm':
-    'Text obsahuje skryté znaky alebo znaky meniace smer textu. Kópia ich zachová presne tak, ako ich odosielateľ napísal. Napriek tomu skopírovať?',
+  'revealed.hidden.confirm': 'Skopírovať aj skryté znaky?',
+  'revealed.hidden.confirm.text': 'Kópia ich zachová presne tak, ako ich odosielateľ napísal.',
   'revealed.hidden.copy': 'Napriek tomu skopírovať',
   'revealed.hidden.keep': 'Nekopírovať',
 
@@ -356,13 +363,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype a\u{A0}golangci-lint, testy protokolu a\u{A0}toho, čo sľubujeme, a\u{A0}test dát z\u{A0}ukradnutého servera. Každý commit v\u{A0}hlavnej vetve je podpísaný.',
   'transparency.checks.ai.title': 'Kontroly s\u{A0}agentmi AI',
   'transparency.checks.ai':
-    'Agenti AI preverili kód v\u{A0}piatich hĺbkových bezpečnostných kontrolách: 25.\u{A0}10., 1.\u{A0}11., 7.\u{A0}11. (web aj server) a\u{A0}8.\u{A0}11.\u{A0}2026 (repozitár). Nálezy sú opravené a\u{A0}opísané na GitHube.',
+    'Agenti AI preverili kód v\u{A0}piatich hĺbkových bezpečnostných kontrolách: 25.\u{A0}10., 1.\u{A0}11., 7.\u{A0}11. (web aj server) a\u{A0}8.\u{A0}11.\u{A0}2026 (repozitár). Nálezy sú opravené v\u{A0}{link}.',
+  'transparency.checks.ai.link': 'pull requestoch na GitHube',
   'transparency.checks.watch.title': 'Dohľad nad nylzo.com',
   'transparency.checks.watch':
     'Každých 30\u{A0}minút porovnanie kódu webu s\u{A0}podpísaným vydaním. Pri odchýlke automatická údržba, odpojenie cloudovým firewallom a\u{A0}hlásenie incidentu. Každú hodinu skúšobná správa, ktorú automat vytvorí, prečíta a\u{A0}nechá vymazať.',
   'transparency.checks.ratings.title': 'Hodnotenie projektu',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (automatické hodnotenie), OpenSSF Best Practices (vlastné hodnotenie) a\u{A0}A+ na securityheaders.com aj v\u{A0}Mozilla Observatory. Odkazy sú v\u{A0}README.',
+    'OpenSSF Scorecard (automatické hodnotenie), OpenSSF Best Practices (vlastné hodnotenie) a\u{A0}A+ na securityheaders.com aj v\u{A0}Mozilla Observatory. Odkazy sú v\u{A0}{link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Čo vidia ostatní',
   'transparency.others.hosting.title': 'Hosting a\u{A0}proxy',
   'transparency.others.hosting':
@@ -393,7 +402,11 @@ export const messages: Catalog = {
   'transparency.limits.create': 'Nové správy z\u{A0}jednej adresy',
   'transparency.limits.create.value': '{hour} za hodinu, {day} za deň',
   'transparency.limits.read': 'Čítanie z\u{A0}jednej adresy',
-  'transparency.limits.read.value': '{hour} požiadaviek za hodinu',
+  'transparency.limits.read.value': {
+    one: '{count}\u{A0}požiadavka za hodinu',
+    few: '{count}\u{A0}požiadavky za hodinu',
+    other: '{count}\u{A0}požiadaviek za hodinu',
+  },
   'transparency.limits.global': 'Nové správy celkom za deň',
   'transparency.limits.global.value':
     '{max}, od polovice s\u{A0}výpočtom proti zahlteniu služby, ktorý sa predlžuje s\u{A0}napĺňaním limitu',
@@ -533,6 +546,7 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Skryť heslo',
   'open.passphrase.empty': 'Zadajte heslo od odosielateľa.',
   'open.chip.expires': 'Platí do {time}',
+  'open.chip.passphrase': 'Chránené heslom',
   'open.chip.opens': {
     one: 'Zostáva {count} otvorenie',
     few: 'Zostávajú {count} otvorenia',
@@ -540,7 +554,7 @@ export const messages: Catalog = {
   },
   'open.chip.now': 'Otvorené teraz',
   'open.chip.last': 'Posledné otvorenie',
-  'open.chip.clears': 'Do vymazania {time}',
+  'open.chip.clears': 'Zmizne z\u{A0}obrazovky o\u{A0}{time}',
   'open.chip.first_opened': 'Prvýkrát otvorená {time}',
   'open.chip.ended': 'Skončila {time}',
   'open.step.derive.label': 'Kľúč',
@@ -551,7 +565,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'započíta sa jedno otvorenie',
   'open.step.download.label': 'Stiahnutie',
   'open.step.download.title': 'Sťahujeme zašifrovanú správu',
-  'open.step.download.detail': 'kľúč zostáva len u\u{A0}vás',
+  'open.step.download.detail': 'kľúč sa na server neposiela',
   'open.step.decrypt.label': 'Dešifrovanie',
   'open.step.decrypt.title': 'Dešifrujeme',
   'open.step.decrypt.detail': 'a\u{A0}overujeme, že správu nikto nezmenil',
@@ -568,7 +582,8 @@ export const messages: Catalog = {
   'open.notice.cancelled.text':
     'Správu už nikto neotvorí. Ak ju stále potrebujete, požiadajte odosielateľa o\u{A0}nový odkaz.',
   'open.notice.deleted': 'Správa bola vymazaná',
-  'open.notice.deleted.text': 'Vymazal ju príjemca alebo ju odstránil prevádzkovateľ.',
+  'open.notice.deleted.text':
+    'Vymazal ju príjemca alebo ju odstránil prevádzkovateľ. Ak ju stále potrebujete, požiadajte odosielateľa o\u{A0}nový odkaz.',
   'open.notice.lost': 'Server už túto správu neotvorí',
   'open.notice.lost.text':
     'Server stratil jej kľúč, najčastejšie pri reštarte. Správu už nikto neotvorí. Požiadajte odosielateľa, aby ju poslal znova.',
@@ -594,16 +609,17 @@ export const messages: Catalog = {
   'open.notice.reopen.text':
     'Stránka uchováva kľúč len v\u{A0}pamäti, takže ho po obnovení stránky zabudla. Otvorte odkaz znova. Keď otvorenie dokončíte, ďalšie otvorenie sa nespotrebuje.',
   'open.notice.tampered': 'Správu nemožno bezpečne otvoriť',
-  'open.notice.tampered.text': 'Server alebo spojenie vrátilo iné dáta, ako vytvoril odosielateľ.',
-  'open.notice.failed': 'Niečo sa pokazilo',
-  'open.notice.failed.text': 'Správu sa nepodarilo načítať. Skúste to znova.',
+  'open.notice.tampered.text':
+    'Server alebo spojenie vrátilo iné dáta, ako vytvoril odosielateľ. Dajte vedieť odosielateľovi a\u{A0}požiadajte ho o\u{A0}nový odkaz.',
+  'open.notice.failed': 'Správu sa nepodarilo načítať',
+  'open.notice.failed.text': 'Skontrolujte pripojenie a\u{A0}skúste to znova.',
   'open.notice.busy': 'Služba je preťažená',
   'open.notice.busy.text': 'Skúste to znova o\u{A0}{time}. Opakovaným pokusom otvorenie nespotrebujete.',
   'open.notice.cleared': 'Stránka už správu nezobrazuje',
   'open.notice.cleared.text': 'Keďže ste stránku opustili, správa sa už nezobrazuje.',
   'open.notice.timed_out': 'Čas na zobrazenie vypršal',
   'open.notice.timed_out.text':
-    'Správa bola na obrazovke {time}, a\u{A0}preto ju stránka vymazala. Chráni to správu pre prípad, že by ste od zariadenia odišli.',
+    'Správa bola na obrazovke {time}, a\u{A0}preto ju stránka zavrela. Chráni to správu pre prípad, že by ste od zariadenia odišli.',
   'open.chip.burned': 'Vymazané bez otvorenia',
   'open.notice.burned': 'Správu ste vymazali',
   'open.notice.burned.text': 'Už ju nikto neotvorí, ani vy.',

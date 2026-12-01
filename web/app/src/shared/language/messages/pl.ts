@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': 'Spróbuj ponownie',
   'app.crashed': 'Na stronie wystąpił błąd. Wczytaj ją ponownie.',
+  'app.crashed.reopen': 'Na stronie wystąpił błąd. Otwórz ponownie link do wiadomości.',
   'start.failed': 'Nie udało się uruchomić strony. Sprawdź połączenie i\u{A0}spróbuj ponownie.',
   'start.failed.reopen': 'Nie udało się uruchomić strony. Sprawdź połączenie i\u{A0}otwórz link ponownie.',
 
@@ -88,7 +89,7 @@ export const messages: Catalog = {
     'Serwera MCP. Plan jest gotowy, kod jeszcze nie. Jeśli potrzebujesz serwera MCP, napisz w\u{A0}Discussions na GitHubie.',
   'agents.missing.link': 'Discussions',
   'agents.markdown':
-    'Ta sama treść jest dostępna także jako Markdown pod adresem /agents.md, aby agenci mogli ją przeczytać bez przeglądarki.',
+    'Ta sama treść jest dostępna także jako Markdown pod adresem {link}, aby agenci mogli ją przeczytać bez przeglądarki.',
   'action.copy': 'Skopiuj',
   'count.day': {
     one: '{count}\u{A0}dzień',
@@ -147,7 +148,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'Trwają prace techniczne',
   'maintenance.title': 'Zaraz wracamy',
   'maintenance.lead': 'Nylzo jest chwilowo niedostępne z\u{A0}powodu prac technicznych.',
-  'maintenance.reload': 'Stronę wczytamy ponownie co {seconds}\u{A0}sekund.',
+  'maintenance.reload':
+    'Gdy prace techniczne się skończą, wczytaj stronę ponownie. Aby przeczytać wiadomość, otwórz ponownie otrzymany link.',
   'maintenance.retry': 'Spróbuj teraz',
   'maintenance.encrypted': 'Wiadomości pozostają na serwerze zaszyfrowane.',
   'maintenance.expiry': 'Podczas prac technicznych czas ważności wiadomości biegnie dalej.',
@@ -233,16 +235,20 @@ export const messages: Catalog = {
   'sent.first_opened': 'Pierwsze otwarcie: {time}',
   'sent.until': 'Ważna do {time}',
   'sent.opens': 'Otwarcia: {used} z\u{A0}{max}',
-  'sent.unknown': 'Serwer nie znalazł wiadomości. Mogła się już zakończyć. „Wyczyść listę” usuwa wpis.',
+  'sent.unknown': 'Serwer nie znalazł wiadomości. Mogła się już zakończyć.',
+  'sent.forget': 'Usuń z\u{A0}listy',
+  'sent.forget.title': 'Usunąć wiadomość z\u{A0}listy?',
+  'sent.forget.confirm': 'Jeśli wiadomość jest nadal aktywna, nie będzie można jej już stąd anulować.',
   'sent.failed': 'Nie udało się wczytać stanu. Sprawdź połączenie i\u{A0}spróbuj ponownie.',
   'sent.cancel': 'Anuluj wiadomość',
   'sent.cancel.confirm': 'Po anulowaniu nikt już nie otworzy tej wiadomości.',
-  'sent.cancel.yes': 'Tak, anuluj',
   'sent.cancel.no': 'Zostaw',
   'sent.cancelled': 'Wiadomość została anulowana.',
+  'sent.cancel.failed': 'Nie udało się anulować wiadomości. Sprawdź połączenie i\u{A0}spróbuj ponownie.',
+  'sent.cancel.retry_later': 'Nie udało się anulować wiadomości, usługa jest przeciążona. Spróbuj ponownie za {time}.',
+  'sent.cancel.ended': 'Anulowanie nie było już możliwe, wiadomość w\u{A0}międzyczasie się zakończyła.',
   'sent.forget_all': 'Wyczyść listę',
   'sent.forget_all.confirm': 'Wiadomości z\u{A0}tej listy nie będzie można stąd anulować.',
-  'sent.forget_all.yes': 'Tak, wyczyść',
   'sent.keep': 'Zostaw',
   'sent.unavailable.title': 'Nie można tu zapisać listy wysłanych wiadomości',
   'sent.empty.title': 'Na razie nic tu nie ma',
@@ -280,8 +286,8 @@ export const messages: Catalog = {
     'Ostatnim razem to urządzenie nie zdołało przetworzyć hasła. Jeśli to się powtórzy, otwórz link na innym urządzeniu.',
   'read.rejected.wrong': 'Nieprawidłowe hasło. Wiadomość pozostaje nieotwarta. Jeszcze {attempts}.',
   'read.rejected.wait': 'Nieprawidłowe hasło. Kolejna próba będzie możliwa za {time}.',
-  'read.rejected.malformed': 'Hasło zawiera niedozwolone znaki.',
-  'read.rejected.long': 'Hasło jest za długie.',
+  'read.rejected.malformed': 'Hasło zawiera niedozwolone znaki. Wklej je ponownie.',
+  'read.rejected.long': 'Hasło jest za długie. Wklej tylko hasło od nadawcy.',
   'read.delete': 'Usuń bez otwierania',
   'read.delete.rest': 'Usuń wiadomość',
   'read.delete.rest.short': 'Usuń',
@@ -290,7 +296,7 @@ export const messages: Catalog = {
   'read.terms': 'Wyświetlając wiadomość, akceptujesz {link}.',
   'read.copy_failed': 'Nie udało się skopiować. Zaznacz tekst wiadomości i\u{A0}skopiuj go ręcznie.',
   'read.delete.confirm': 'Potem nikt już jej nie otworzy, nawet ty.',
-  'read.delete.yes': 'Tak, usuń',
+  'read.delete.yes': 'Usuń wiadomość',
   'read.delete.no': 'Nie usuwaj',
   'read.deleted_rest': 'Pozostałe otwarcia zostały usunięte.',
   'read.delete.failed': 'Nie udało się usunąć wiadomości. Spróbuj ponownie.',
@@ -313,7 +319,8 @@ export const messages: Catalog = {
   'revealed.file': 'Załącznik',
   'revealed.file.unchecked':
     'Załącznik jest zaszyfrowany, więc Nylzo nie może sprawdzić go programem antywirusowym. Pobieraj tylko pliki od nadawców, którym ufasz.',
-  'revealed.confirm.title':
+  'revealed.confirm.title': 'Pobrać załącznik od niezweryfikowanego nadawcy?',
+  'revealed.confirm.text':
     'Każdy plik może zawierać złośliwy kod, także PDF, dokument czy obraz. Pobierz go tylko wtedy, gdy ufasz nadawcy.',
   'revealed.confirm.extension': 'Rozszerzenie pliku:',
   'revealed.confirm.none': 'Plik nie ma rozszerzenia.',
@@ -322,8 +329,8 @@ export const messages: Catalog = {
   'revealed.history': 'Link zostaje w\u{A0}historii przeglądarki, dopóki nie wyczerpią się otwarcia',
   'revealed.hidden':
     'Ukryte znaki lub znaki zmieniające kierunek tekstu: {count}. Pokazujemy je jako kody, na przykład U+202E, ponieważ przez nie tekst na ekranie może wyglądać inaczej niż po skopiowaniu.',
-  'revealed.hidden.confirm':
-    'Tekst zawiera ukryte znaki lub znaki zmieniające kierunek tekstu. Kopia zachowa je dokładnie tak, jak napisał je nadawca. Skopiować mimo to?',
+  'revealed.hidden.confirm': 'Skopiować także ukryte znaki?',
+  'revealed.hidden.confirm.text': 'Kopia zachowa je dokładnie tak, jak napisał je nadawca.',
   'revealed.hidden.copy': 'Skopiuj mimo to',
   'revealed.hidden.keep': 'Nie kopiuj',
 
@@ -394,13 +401,15 @@ export const messages: Catalog = {
     'CodeQL, govulncheck, OSV-Scanner, Grype i\u{A0}golangci-lint, testy protokołu i\u{A0}tego, co obiecujemy, oraz test danych ze skradzionego serwera. Każdy commit w\u{A0}gałęzi głównej jest podpisany.',
   'transparency.checks.ai.title': 'Kontrole z\u{A0}udziałem agentów AI',
   'transparency.checks.ai':
-    'Agenci AI sprawdzili kod w\u{A0}pięciu dogłębnych kontrolach bezpieczeństwa: 25\u{A0}października, 1\u{A0}listopada, 7\u{A0}listopada (klient webowy i\u{A0}serwer) oraz 8\u{A0}listopada 2026\u{A0}r. (repozytorium). Znalezione problemy zostały naprawione i\u{A0}opisane na GitHubie.',
+    'Agenci AI sprawdzili kod w\u{A0}pięciu dogłębnych kontrolach bezpieczeństwa: 25\u{A0}października, 1\u{A0}listopada, 7\u{A0}listopada (klient webowy i\u{A0}serwer) oraz 8\u{A0}listopada 2026\u{A0}r. (repozytorium). Znalezione problemy zostały naprawione w\u{A0}{link}.',
+  'transparency.checks.ai.link': 'pull requestach na GitHubie',
   'transparency.checks.watch.title': 'Monitorowanie nylzo.com',
   'transparency.checks.watch':
     'Co 30\u{A0}minut porównanie kodu strony z\u{A0}podpisanym wydaniem. Przy rozbieżności automatyczny tryb prac technicznych, odcięcie przez firewall w\u{A0}chmurze i\u{A0}zgłoszenie incydentu. Co godzinę automatyczne zadanie tworzy wiadomość testową, odczytuje ją i\u{A0}zleca jej usunięcie.',
   'transparency.checks.ratings.title': 'Oceny projektu',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard (ocena automatyczna), OpenSSF Best Practices (samoocena) oraz A+ na securityheaders.com i\u{A0}w\u{A0}Mozilla Observatory. Linki są w\u{A0}README.',
+    'OpenSSF Scorecard (ocena automatyczna), OpenSSF Best Practices (samoocena) oraz A+ na securityheaders.com i\u{A0}w\u{A0}Mozilla Observatory. Linki są w\u{A0}{link}.',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': 'Co widzą inni',
   'transparency.others.hosting.title': 'Hosting i\u{A0}proxy',
   'transparency.others.hosting':
@@ -430,7 +439,12 @@ export const messages: Catalog = {
   'transparency.limits.create': 'Nowe wiadomości z\u{A0}jednego adresu',
   'transparency.limits.create.value': '{hour} na godzinę, {day} na dzień',
   'transparency.limits.read': 'Odczyty z\u{A0}jednego adresu',
-  'transparency.limits.read.value': 'do {hour} żądań na godzinę',
+  'transparency.limits.read.value': {
+    one: 'do {count}\u{A0}żądania na godzinę',
+    few: 'do {count}\u{A0}żądań na godzinę',
+    many: 'do {count}\u{A0}żądań na godzinę',
+    other: 'do {count}\u{A0}żądania na godzinę',
+  },
   'transparency.limits.global': 'Nowe wiadomości łącznie na dzień',
   'transparency.limits.global.value':
     '{max}, od połowy limitu z\u{A0}obliczeniem chroniącym przed przeciążeniem usługi, które trwa tym dłużej, im bardziej limit się zapełnia',
@@ -575,6 +589,7 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'Ukryj hasło',
   'open.passphrase.empty': 'Wpisz hasło od nadawcy.',
   'open.chip.expires': 'Ważna do {time}',
+  'open.chip.passphrase': 'Chroniona hasłem',
   'open.chip.opens': {
     one: 'Zostało {count}\u{A0}otwarcie',
     few: 'Zostały {count}\u{A0}otwarcia',
@@ -583,7 +598,7 @@ export const messages: Catalog = {
   },
   'open.chip.now': 'Otwarta przed chwilą',
   'open.chip.last': 'Ostatnie otwarcie',
-  'open.chip.clears': 'Usunięcie za {time}',
+  'open.chip.clears': 'Zniknie z\u{A0}ekranu za {time}',
   'open.chip.first_opened': 'Pierwsze otwarcie {time}',
   'open.chip.ended': 'Zakończona {time}',
   'open.step.derive.label': 'Klucz',
@@ -594,7 +609,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': 'zostanie policzone jedno otwarcie',
   'open.step.download.label': 'Pobieranie',
   'open.step.download.title': 'Pobieramy zaszyfrowaną wiadomość',
-  'open.step.download.detail': 'klucz zostaje tylko u\u{A0}ciebie',
+  'open.step.download.detail': 'klucz nie trafia na serwer',
   'open.step.decrypt.label': 'Odszyfrowanie',
   'open.step.decrypt.title': 'Odszyfrowujemy',
   'open.step.decrypt.detail': 'i\u{A0}sprawdzamy, czy nikt nie zmienił wiadomości',
@@ -611,7 +626,8 @@ export const messages: Catalog = {
   'open.notice.cancelled.text':
     'Nikt już jej nie otworzy. Jeśli nadal jej potrzebujesz, poproś nadawcę o\u{A0}nowy link.',
   'open.notice.deleted': 'Wiadomość została usunięta',
-  'open.notice.deleted.text': 'Usunął ją odbiorca albo zdjął ją operator.',
+  'open.notice.deleted.text':
+    'Usunął ją odbiorca albo zdjął ją operator. Jeśli nadal jej potrzebujesz, poproś nadawcę o\u{A0}nowy link.',
   'open.notice.lost': 'Serwer nie może już otworzyć tej wiadomości',
   'open.notice.lost.text':
     'Serwer utracił jej klucz, zwykle przy restarcie. Nikt już tej wiadomości nie otworzy. Poproś nadawcę o\u{A0}ponowne wysłanie.',
@@ -637,16 +653,17 @@ export const messages: Catalog = {
   'open.notice.reopen.text':
     'Strona przechowuje klucz tylko w\u{A0}pamięci, więc po odświeżeniu go zapomniała. Otwórz link ponownie. Dokończenie otwierania nie zużyje kolejnego otwarcia.',
   'open.notice.tampered': 'Nie można bezpiecznie otworzyć wiadomości',
-  'open.notice.tampered.text': 'Serwer lub połączenie zwróciło inne dane, niż utworzył nadawca.',
-  'open.notice.failed': 'Coś poszło nie tak',
-  'open.notice.failed.text': 'Nie udało się wczytać wiadomości. Spróbuj ponownie.',
+  'open.notice.tampered.text':
+    'Serwer lub połączenie zwróciło inne dane, niż utworzył nadawca. Daj znać nadawcy i\u{A0}poproś go o\u{A0}nowy link.',
+  'open.notice.failed': 'Nie udało się wczytać wiadomości',
+  'open.notice.failed.text': 'Sprawdź połączenie i\u{A0}spróbuj ponownie.',
   'open.notice.busy': 'Usługa jest przeciążona',
   'open.notice.busy.text': 'Spróbuj ponownie za {time}. Ponowna próba nie zużywa otwarcia.',
   'open.notice.cleared': 'Strona już nie pokazuje wiadomości',
   'open.notice.cleared.text': 'Po wyjściu ze strony wiadomość nie jest już wyświetlana.',
   'open.notice.timed_out': 'Czas na wyświetlenie minął',
   'open.notice.timed_out.text':
-    'Wiadomość była na ekranie przez {time}, więc strona ją usunęła. Chroni to wiadomość na wypadek, gdyby urządzenie zostało bez opieki.',
+    'Wiadomość była na ekranie przez {time}, więc strona ją zamknęła. Chroni to wiadomość na wypadek, gdyby urządzenie zostało bez opieki.',
   'open.chip.burned': 'Usunięta bez otwierania',
   'open.notice.burned': 'Usunięto wiadomość',
   'open.notice.burned.text': 'Nikt już jej nie otworzy, nawet ty.',

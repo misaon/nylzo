@@ -3,6 +3,7 @@ import type { Catalog } from '../catalog.ts';
 export const messages: Catalog = {
   'action.retry': '再試行',
   'app.crashed': 'ページでエラーが発生しました。再読み込みしてください。',
+  'app.crashed.reopen': 'ページでエラーが発生しました。メッセージのリンクをもう一度開いてください。',
   'start.failed': 'ページを読み込めませんでした。接続を確認して、もう一度お試しください。',
   'start.failed.reopen': 'ページを読み込めませんでした。接続を確認して、リンクをもう一度開いてください。',
 
@@ -85,7 +86,7 @@ export const messages: Catalog = {
   'agents.missing.text':
     'MCPサーバーです。計画はできていますが、コードはまだありません。MCPサーバーが必要な場合は、GitHubのDiscussionsに書き込んでください。',
   'agents.missing.link': 'Discussions',
-  'agents.markdown': '同じ内容はMarkdown形式でも/agents.mdにあるため、エージェントはブラウザなしで読むことができます。',
+  'agents.markdown': '同じ内容はMarkdown形式でも{link}にあるため、エージェントはブラウザなしで読むことができます。',
   'action.copy': 'コピー',
   'count.day': { other: '{count}日' },
   'count.attempt': { other: '{count}回' },
@@ -109,7 +110,8 @@ export const messages: Catalog = {
   'maintenance.badge': 'メンテナンス中',
   'maintenance.title': 'まもなく再開します',
   'maintenance.lead': 'Nylzoはメンテナンスのため一時的に利用できません。',
-  'maintenance.reload': '{seconds}秒ごとにページを再読み込みします。',
+  'maintenance.reload':
+    'メンテナンスが終わったら、ページを再読み込みしてください。メッセージを読む場合は、受け取ったリンクをもう一度開いてください。',
   'maintenance.retry': '今すぐ再試行',
   'maintenance.encrypted': 'メッセージはサーバー上で暗号化されたままです。',
   'maintenance.expiry': 'メンテナンス中も、メッセージの有効期限までの時間は止まりません。',
@@ -197,17 +199,21 @@ export const messages: Catalog = {
   'sent.first_opened': '初回開封：{time}',
   'sent.until': '{time}まで有効',
   'sent.opens': '開封回数：{max}回中{used}回',
-  'sent.unknown':
-    'サーバーでメッセージが見つかりませんでした。すでに終了している可能性があります。「一覧を消去」で項目を削除できます。',
+  'sent.unknown': 'サーバーでメッセージが見つかりませんでした。すでに終了している可能性があります。',
+  'sent.forget': '一覧から削除',
+  'sent.forget.title': 'メッセージを一覧から削除しますか？',
+  'sent.forget.confirm': 'メッセージがまだ有効な場合、ここから取り消せなくなります。',
   'sent.failed': '状態を読み込めませんでした。接続を確認して、もう一度お試しください。',
   'sent.cancel': 'メッセージを取り消す',
   'sent.cancel.confirm': '取り消すと、誰もメッセージを開封できなくなります。',
-  'sent.cancel.yes': '取り消す',
   'sent.cancel.no': '取り消さない',
   'sent.cancelled': 'メッセージを取り消しました。',
+  'sent.cancel.failed': 'メッセージを取り消せませんでした。接続を確認して、もう一度お試しください。',
+  'sent.cancel.retry_later':
+    'サービスが混み合っているため、メッセージを取り消せませんでした。{time}後にもう一度お試しください。',
+  'sent.cancel.ended': 'メッセージはすでに終了していたため、取り消せませんでした。',
   'sent.forget_all': '一覧を消去',
   'sent.forget_all.confirm': '一覧にあるメッセージは、ここから取り消せなくなります。',
-  'sent.forget_all.yes': '消去する',
   'sent.keep': 'そのままにする',
   'sent.unavailable.title': '送信済みの一覧をここに保存できません',
   'sent.empty.title': 'まだ何もありません',
@@ -245,8 +251,8 @@ export const messages: Catalog = {
     '前回、この端末ではパスワードを処理できませんでした。同じことが再び起きる場合は、別の端末でリンクを開いてください。',
   'read.rejected.wrong': 'パスワードが違います。メッセージはまだ開封されていません。あと{attempts}試せます。',
   'read.rejected.wait': 'パスワードが違います。次は{time}後に試せます。',
-  'read.rejected.malformed': 'パスワードに使えない文字が含まれています。',
-  'read.rejected.long': 'パスワードが長すぎます。',
+  'read.rejected.malformed': 'パスワードに使えない文字が含まれています。もう一度貼り付けてください。',
+  'read.rejected.long': 'パスワードが長すぎます。送信者のパスワードだけを貼り付けてください。',
   'read.delete': '開封せずに削除',
   'read.delete.rest': 'メッセージを削除',
   'read.delete.rest.short': '削除',
@@ -255,7 +261,7 @@ export const messages: Catalog = {
   'read.terms': 'メッセージを表示すると、{link}に同意したことになります。',
   'read.copy_failed': 'コピーできませんでした。メッセージの本文を選択して、手動でコピーしてください。',
   'read.delete.confirm': '削除すると、あなたも含めて誰もメッセージを開封できなくなります。',
-  'read.delete.yes': '削除する',
+  'read.delete.yes': 'メッセージを削除',
   'read.delete.no': '削除しない',
   'read.deleted_rest': '残りの開封回数を削除しました。',
   'read.delete.failed': 'メッセージを削除できませんでした。もう一度お試しください。',
@@ -278,7 +284,8 @@ export const messages: Catalog = {
   'revealed.file': '添付ファイル',
   'revealed.file.unchecked':
     '添付ファイルは暗号化されているため、Nylzoはウイルスチェックができません。信頼できる送信者からのファイルだけをダウンロードしてください。',
-  'revealed.confirm.title':
+  'revealed.confirm.title': '未確認の送信者からの添付ファイルをダウンロードしますか？',
+  'revealed.confirm.text':
     'PDF、文書、画像を含め、どのファイルにも悪意のあるコードが含まれている可能性があります。送信者を信頼できる場合にのみダウンロードしてください。',
   'revealed.confirm.extension': 'ファイルの拡張子：',
   'revealed.confirm.none': 'ファイルに拡張子がありません。',
@@ -287,8 +294,8 @@ export const messages: Catalog = {
   'revealed.history': '開封回数が残っている間は、リンクがブラウザの履歴に残ります',
   'revealed.hidden':
     '非表示の文字または文字の向きを変える文字：{count}個。これらの文字があると、画面上のテキストとコピーした内容が違って見えることがあるため、U+202Eのようなコードで表示しています。',
-  'revealed.hidden.confirm':
-    'テキストに、非表示の文字または文字の向きを変える文字が含まれています。コピーすると、送信者が書いたとおりにそのまま残ります。それでもコピーしますか？',
+  'revealed.hidden.confirm': '非表示の文字もコピーしますか？',
+  'revealed.hidden.confirm.text': 'コピーすると、送信者が書いたとおりにそのまま残ります。',
   'revealed.hidden.copy': 'それでもコピー',
   'revealed.hidden.keep': 'コピーしない',
 
@@ -360,13 +367,15 @@ export const messages: Catalog = {
     'CodeQL、govulncheck、OSV-Scanner、Grype、golangci-lint、プロトコルと約束内容のテスト、そして盗まれたサーバーのデータを調べるテスト。メインブランチのコミットはすべて署名されています。',
   'transparency.checks.ai.title': 'AIエージェントによるチェック',
   'transparency.checks.ai':
-    'AIエージェントが、5回の詳細なセキュリティチェックでコードを調べました。実施日は2026年10月25日、11月1日、11月7日（Webとサーバー）、11月8日（リポジトリ）です。見つかった問題は修正済みで、GitHubに記載しています。',
+    'AIエージェントが、5回の詳細なセキュリティチェックでコードを調べました。実施日は2026年10月25日、11月1日、11月7日（Webとサーバー）、11月8日（リポジトリ）です。見つかった問題は修正済みで、修正は{link}にあります。',
+  'transparency.checks.ai.link': 'GitHubのプルリクエスト',
   'transparency.checks.watch.title': 'nylzo.comの監視',
   'transparency.checks.watch':
     '30分ごとに、サイトのコードを署名されたリリースと比較します。違いがあれば、自動でメンテナンスに切り替え、クラウドファイアウォールで遮断し、インシデントを報告します。1時間ごとに、自動ジョブがテスト用のメッセージを作成して読み取り、削除させます。',
   'transparency.checks.ratings.title': 'プロジェクトの評価',
   'transparency.checks.ratings':
-    'OpenSSF Scorecard（自動評価）、OpenSSF Best Practices（自己評価）、securityheaders.comとMozilla ObservatoryでのA+。リンクはREADMEにあります。',
+    'OpenSSF Scorecard（自動評価）、OpenSSF Best Practices（自己評価）、securityheaders.comとMozilla ObservatoryでのA+。リンクは{link}にあります。',
+  'transparency.checks.ratings.link': 'README',
   'transparency.others.title': '他者から見えるもの',
   'transparency.others.hosting.title': 'ホスティングとプロキシ',
   'transparency.others.hosting':
@@ -396,7 +405,7 @@ export const messages: Catalog = {
   'transparency.limits.create': '1つのアドレスからの新規メッセージ',
   'transparency.limits.create.value': '1時間あたり{hour}件、1日あたり{day}件',
   'transparency.limits.read': '1つのアドレスからの読み取り',
-  'transparency.limits.read.value': '1時間あたり{hour}件のリクエスト',
+  'transparency.limits.read.value': { other: '1時間あたり{count}件のリクエスト' },
   'transparency.limits.global': '1日あたりの新規メッセージの総数',
   'transparency.limits.global.value':
     '{max}件（半分を超えると、サービスの過負荷を防ぐ計算が必要になり、上限に近づくほど時間がかかります）',
@@ -535,10 +544,11 @@ export const messages: Catalog = {
   'open.passphrase.hide': 'パスワードを隠す',
   'open.passphrase.empty': '送信者から受け取ったパスワードを入力してください。',
   'open.chip.expires': '{time}まで有効',
+  'open.chip.passphrase': 'パスワードで保護',
   'open.chip.opens': { other: '開封は残り{count}回' },
   'open.chip.now': 'たった今開封',
   'open.chip.last': '最後の開封',
-  'open.chip.clears': 'あと{time}で削除',
+  'open.chip.clears': 'あと{time}で画面から消えます',
   'open.chip.first_opened': '{time}に初回開封',
   'open.chip.ended': '{time}に終了',
   'open.step.derive.label': '鍵',
@@ -549,7 +559,7 @@ export const messages: Catalog = {
   'open.step.claim.detail': '開封が1回カウントされます',
   'open.step.download.label': 'ダウンロード',
   'open.step.download.title': '暗号化されたメッセージをダウンロード中',
-  'open.step.download.detail': '鍵はあなたの手元にだけ残ります',
+  'open.step.download.detail': '鍵はサーバーに送信されません',
   'open.step.decrypt.label': '復号',
   'open.step.decrypt.title': '復号中',
   'open.step.decrypt.detail': 'あわせて、メッセージが改ざんされていないことを確認',
@@ -566,7 +576,8 @@ export const messages: Catalog = {
   'open.notice.cancelled.text':
     'このメッセージはもう誰も開封できません。まだ必要な場合は、送信者に新しいリンクを依頼してください。',
   'open.notice.deleted': 'メッセージは削除されました',
-  'open.notice.deleted.text': '受信者が削除したか、運営者が撤去しました。',
+  'open.notice.deleted.text':
+    '受信者が削除したか、運営者が撤去しました。まだ必要な場合は、送信者に新しいリンクを依頼してください。',
   'open.notice.lost': 'サーバーはこのメッセージをもう開封できません',
   'open.notice.lost.text':
     'サーバーが再起動などでこのメッセージの鍵を失いました。もう誰も開封できません。送信者にもう一度送ってもらってください。',
@@ -592,16 +603,17 @@ export const messages: Catalog = {
   'open.notice.reopen.text':
     'このページは鍵をメモリ上にのみ保持するため、ページの再読み込みで鍵が失われました。リンクを開き直してください。開封を完了しても、開封回数がさらに消費されることはありません。',
   'open.notice.tampered': 'メッセージを安全に開封できません',
-  'open.notice.tampered.text': 'サーバーまたは通信経路から、送信者が作成したものとは異なるデータが返されました。',
-  'open.notice.failed': '問題が発生しました',
-  'open.notice.failed.text': 'メッセージを読み込めませんでした。もう一度お試しください。',
+  'open.notice.tampered.text':
+    'サーバーまたは通信経路から、送信者が作成したものとは異なるデータが返されました。送信者に知らせて、新しいリンクを依頼してください。',
+  'open.notice.failed': 'メッセージを読み込めませんでした',
+  'open.notice.failed.text': '接続を確認して、もう一度お試しください。',
   'open.notice.busy': 'サービスが混み合っています',
   'open.notice.busy.text': '{time}後にもう一度お試しください。再試行しても開封回数は消費されません。',
   'open.notice.cleared': 'このページにはもうメッセージは表示されません',
   'open.notice.cleared.text': 'ページから離れたため、メッセージは表示されなくなりました。',
   'open.notice.timed_out': '表示時間が終了しました',
   'open.notice.timed_out.text':
-    'メッセージが{time}表示されていたため、このページから消去しました。端末から離れたときにメッセージを守るためです。',
+    'メッセージが{time}表示されていたため、ページがメッセージを閉じました。端末から離れたときにメッセージを守るためです。',
   'open.chip.burned': '開封せずに削除',
   'open.notice.burned': 'メッセージを削除しました',
   'open.notice.burned.text': 'あなたも含め、もう誰も開封できません。',
