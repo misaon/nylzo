@@ -1,16 +1,16 @@
 {
-  "gh-amd64": {"package": "cli/cli", "version": "v2.105.0", "sha256": "79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"},
-  "gh-arm64": {"package": "cli/cli", "version": "v2.105.0", "sha256": "b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02"},
-  "cosign-amd64": {"package": "sigstore/cosign", "version": "v3.1.4", "sha256": "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa"},
-  "cosign-arm64": {"package": "sigstore/cosign", "version": "v3.1.4", "sha256": "ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2"},
+  "gh-amd64": {"package": "cli/cli", "version": "v2.106.0", "sha256": "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033"},
+  "gh-arm64": {"package": "cli/cli", "version": "v2.106.0", "sha256": "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"},
+  "cosign-amd64": {"package": "sigstore/cosign", "version": "v3.1.6", "sha256": "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"},
+  "cosign-arm64": {"package": "sigstore/cosign", "version": "v3.1.6", "sha256": "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334"},
   "jq-amd64": {"package": "jqlang/jq", "version": "jq-1.8.2", "sha256": "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"},
   "jq-arm64": {"package": "jqlang/jq", "version": "jq-1.8.2", "sha256": "8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"},
   "ignition-amd64": {"package": "coreos/ignition", "version": "v2.28.0", "sha256": "06d9d80280803137a4bfbeb1eb82a9dbf04aaf84e6b9c760323f5156724ea448"},
   "ignition-arm64": {"package": "coreos/ignition", "version": "v2.28.0", "sha256": "a933969407e245646476ca06c610350f21a10704045ab375cdc99ae86975e0b3"},
   "syft-amd64": {"package": "anchore/syft", "version": "v1.57.2", "sha256": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"},
   "syft-arm64": {"package": "anchore/syft", "version": "v1.57.2", "sha256": "8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6"},
-  "mise-amd64": {"package": "jdx/mise", "version": "v2026.11.10", "sha256": "70a3cf7776ea97cfdae0b4c49ef348782c454b43b0bb77823cf029840c332946"},
-  "mise-arm64": {"package": "jdx/mise", "version": "v2026.11.10", "sha256": "af305e1efc58433a79b893738bfbf11b4b1662bdea9f0ea71f2ecab990058ad6"},
+  "mise-amd64": {"package": "jdx/mise", "version": "v2026.11.13", "sha256": "22a2c32160a152d170261586dc124644d2ac2ab36c0afb48ef2b5d275c485a60"},
+  "mise-arm64": {"package": "jdx/mise", "version": "v2026.11.13", "sha256": "31361f75c9b4ad38bfd4f8ca1a9e1cd8e8f40c5cdba432cc552adb48ac21a683"},
   "codecov-amd64": {"package": "codecov/codecov-cli", "version": "v11.3.2", "sha256": "8e1bfb71661378530f6ea21e82b414095899e565cbb4cf555c613064be17b973"},
   "codecov-arm64": {"package": "codecov/codecov-cli", "version": "v11.3.2", "sha256": "a4b71cac685742e272e7cfd4a390cafc3736f57ebc3cf7ba2e24010f19c7f23f"}
 }
