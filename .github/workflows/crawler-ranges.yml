@@ -79,7 +79,7 @@ jobs:
             || gh api --method POST "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="$head" > /dev/null
           jq --null-input \
             --arg repository "$GITHUB_REPOSITORY" --arg branch "$BRANCH" --arg head "$head" --arg title "$TITLE" \
-            --arg contents "$(base64 --wrap=0 "$file")" --arg path "$file" \
+            --rawfile contents <(base64 --wrap=0 "$file") --arg path "$file" \
             '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {branch: {repositoryNameWithOwner: $repository, branchName: $branch}, expectedHeadOid: $head,
                 message: {headline: $title}, fileChanges: {additions: [{path: $path, contents: $contents}]}}}}' \
