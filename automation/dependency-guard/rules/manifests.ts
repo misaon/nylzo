@@ -168,8 +168,7 @@ function compareTree(
       break;
     }
     default: {
-      const exhaustive: never = kind;
-      void exhaustive;
+      throw new Error(`${path}: ${where} has an unknown dependency kind`);
     }
   }
 }
