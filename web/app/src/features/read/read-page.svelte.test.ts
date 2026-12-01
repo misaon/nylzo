@@ -147,7 +147,7 @@ describe('read page interactions', () => {
     });
     const setItem = vi.fn<(key: string, value: string) => void>();
     vi.stubGlobal('sessionStorage', { getItem: () => null, setItem, removeItem: setItem });
-    void new ReadPage(new Translator('en'));
+    expect(new ReadPage(new Translator('en'))).toBeInstanceOf(ReadPage);
     dependencies.session.setItem('nylzo:lease:r', 'kept');
     expect(dependencies.session.getItem('nylzo:lease:r')).toBe('kept');
     dependencies.session.removeItem('nylzo:lease:r');

@@ -119,8 +119,7 @@ export function compareSnapshots(path: string, { after, before }: Change<Snapsho
         break;
       }
       default: {
-        const exhaustive: never = old.kind;
-        void exhaustive;
+        throw new Error(`${path}: ${old.name} has an unknown dependency kind`);
       }
     }
   }

@@ -116,8 +116,7 @@ export function checkStyles({ code, from, assets }: Source): void {
         break;
       }
       default: {
-        const exhaustive: never = dependency;
-        void exhaustive;
+        throw new Error(`resource integrity: unknown CSS dependency in ${from}`);
       }
     }
   }
