@@ -90,6 +90,34 @@ jobs:
           done
           exit "$failed"
 
+  contact:
+    name: nylzo.com names only GitHub as its contact
+    if: github.repository == 'misaon/nylzo' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '23 * * * *')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: security.txt and transparency.json give no contact outside GitHub
+        # The messages never print the contact, so a personal address stays out of the public log.
+        run: |
+          fetch() {
+            curl -sS --fail --proto '=https' --curves X25519MLKEM768 --max-redirs 0 --max-time 30 "https://nylzo.com$1"
+          }
+          failed=0
+          security=$(fetch /.well-known/security.txt)
+          if awk '/^Contact:/ && !/^Contact: https:\/\/github\.com\// { found = 1 } END { exit !found }' <<<"$security"; then
+            echo "::error::https://nylzo.com/.well-known/security.txt names a contact outside https://github.com/. Set NYLZO_CONTACT in /etc/nylzo/service.env to the repository address."
+            failed=1
+          fi
+          contact=$(fetch /.well-known/nylzo/transparency.json | jq -r '.operator.contact // ""')
+          if [[ -n "$contact" && "$contact" != https://github.com/* ]]; then
+            echo "::error::https://nylzo.com/.well-known/nylzo/transparency.json names a contact outside https://github.com/. Set NYLZO_CONTACT in /etc/nylzo/service.env to the repository address."
+            failed=1
+          fi
+          exit "$failed"
+
   domain:
     name: DNS, certificate transparency and registration of the domain
     if: vars.NYLZO_MONITOR_DOMAIN != '' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '23 * * * *')

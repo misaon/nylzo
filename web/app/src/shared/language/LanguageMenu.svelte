@@ -6,7 +6,7 @@
   import Button from '../ui/button/Button.svelte';
   import Icon from '../ui/icon/Icon.svelte';
   import Popover from '../ui/menu/Popover.svelte';
-  import { languageDetails, LANGUAGES } from './language.ts';
+  import { homePath, languageDetails, LANGUAGES } from './language.ts';
   import type { Language } from './language.ts';
   import LanguageFlag from './LanguageFlag.svelte';
   import { getTranslator } from './translator.svelte.ts';
@@ -49,6 +49,14 @@
       trigger = undefined;
     };
   };
+
+  function onclick(event: MouseEvent, language: Language) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    choose(language);
+  }
 
   function onkeydown(event: KeyboardEvent & { readonly currentTarget: HTMLElement }, language: Language) {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -115,19 +123,21 @@
         : 'top-full right-0 mt-2 origin-top-right',
     ]}
   >
-    <ul
+    <div
       role="listbox"
       aria-label={translate('language.list')}
       class="-mx-0.5 grid max-h-[min(32rem,calc(100dvh-8rem))] gap-1 overflow-y-auto overscroll-contain px-0.5 py-0.5"
     >
       {#each ORDER as language (language)}
         {const selected = $derived(language === current)}
-        <li
+        <a
           role="option"
+          href={homePath(language)}
+          hreflang={language}
           aria-selected={selected}
           lang={language}
           tabindex={selected ? 0 : -1}
-          onclick={() => choose(language)}
+          onclick={(event) => onclick(event, language)}
           onkeydown={(event) => onkeydown(event, language)}
           class={[
             'flex h-11 cursor-pointer items-center gap-3 rounded-control press-soft px-2.5 text-ui whitespace-nowrap transition md:h-10',
@@ -145,8 +155,8 @@
               selected ? 'opacity-100' : 'opacity-0',
             ]}
           />
-        </li>
+        </a>
       {/each}
-    </ul>
+    </div>
   </Popover>
 </div>

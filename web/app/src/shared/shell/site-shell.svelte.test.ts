@@ -47,7 +47,7 @@ describe('site shell', () => {
   });
 
   function links(): readonly HTMLAnchorElement[] {
-    return [...target.querySelectorAll('a')];
+    return [...target.querySelectorAll<HTMLAnchorElement>('a:not([role="option"])')];
   }
 
   function hrefs(): readonly (string | null)[] {
