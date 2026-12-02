@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.16.0](https://github.com/misaon/nylzo/compare/v0.15.0...v0.16.0) (2026-12-02)
+
+
+### Build
+
+* **infrastructure:** update terraform hcloud to v1.71.0 (main) ([#588](https://github.com/misaon/nylzo/issues/588)) ([633497a](https://github.com/misaon/nylzo/commit/633497a776dee67c3b27e5ca192dec1f81c12ce4))
+
+
+### CI
+
+* **deps:** update ghcr.io/renovatebot/renovate docker tag to v45 (main) ([#566](https://github.com/misaon/nylzo/issues/566)) ([d048d70](https://github.com/misaon/nylzo/commit/d048d701813791095232277684f3c75cf83531cf))
+* **deps:** update renovatebot/github-action action to v48 (main) ([#583](https://github.com/misaon/nylzo/issues/583)) ([c8239c1](https://github.com/misaon/nylzo/commit/c8239c16b37d2b5078419e1b473eff7306b16813))
+
 ## [0.15.0](https://github.com/misaon/nylzo/compare/v0.14.0...v0.15.0) (2026-12-02)
 
 
