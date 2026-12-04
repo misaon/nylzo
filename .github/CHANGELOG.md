@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.17.0](https://github.com/misaon/nylzo/compare/v0.16.0...v0.17.0) (2026-12-04)
+
+
+### Fixes
+
+* **frontend:** update frontend dependencies (main) ([#593](https://github.com/misaon/nylzo/issues/593)) ([f0db9d3](https://github.com/misaon/nylzo/commit/f0db9d32a777937ab5ae2c1ef174eaa2ef629f10))
+
+
+### Build
+
+* **infrastructure:** update infrastructure dependencies to v2.20.4 (main) ([#592](https://github.com/misaon/nylzo/issues/592)) ([32cc4ce](https://github.com/misaon/nylzo/commit/32cc4ce66d746abd6c57d9bcee90d2d1946dde19))
+
 ## [0.16.0](https://github.com/misaon/nylzo/compare/v0.15.0...v0.16.0) (2026-12-02)
 
 
