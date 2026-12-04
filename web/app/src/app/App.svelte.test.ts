@@ -92,7 +92,7 @@ async function intercepted(intercept: ReturnType<typeof vi.fn<Intercept>>): Prom
 }
 
 function choose(language: Language): void {
-  document.querySelector<HTMLElement>(`li[role="option"][lang="${language}"]`)?.click();
+  document.querySelector<HTMLElement>(`[role="option"][lang="${language}"]`)?.click();
   flushSync();
 }
 

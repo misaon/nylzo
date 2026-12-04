@@ -2,7 +2,7 @@ import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Language } from './language.ts';
-import { languageDetails, LANGUAGES } from './language.ts';
+import { homePath, languageDetails, LANGUAGES } from './language.ts';
 import LanguageMenu from './LanguageMenu.svelte';
 import { getTranslator, Translator } from './translator.svelte.ts';
 
@@ -125,6 +125,21 @@ describe('language menu', () => {
     press(option(third), ' ');
     expect(onlanguage).toHaveBeenLastCalledWith(third);
     expect(onlanguage).toHaveBeenCalledTimes(3);
+  });
+
+  it('links every language to its home page and leaves a modified click to the browser', () => {
+    openMenu();
+
+    for (const language of LANGUAGES) {
+      expect(option(language).getAttribute('href')).toBe(homePath(language));
+      expect(option(language).getAttribute('hreflang')).toBe(language);
+    }
+
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    option('cs').dispatchEvent(click);
+    flushSync();
+    expect(click.defaultPrevented).toBe(false);
+    expect(onlanguage).not.toHaveBeenCalled();
   });
 
   it('moves focus through the options with the arrow, Home and End keys', () => {
