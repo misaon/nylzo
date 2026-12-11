@@ -5,21 +5,21 @@ lockfile = true
 
 [tools]
 go = "1.27.4"
-goreleaser = "2.20.4"
+goreleaser = "2.20.6"
 golangci-lint = "2.15.0"
 "aqua:rhysd/actionlint" = "1.7.12"
 zizmor = "1.33.1"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 cosign = "3.1.6"
 grype = "0.122.1"
-gitsign = "0.18.0"
-gh = "2.106.0"
+gitsign = "0.18.1"
+gh = "2.107.0"
 jq = "1.8.2"
 osv-scanner = "2.7.1"
 opentofu = "1.13.11"
 bun = "1.4.5"
 yq = "4.54.3"
-regctl = "0.11.7"
+regctl = "0.12.0"
 
 [env]
 GOTOOLCHAIN = "local"
