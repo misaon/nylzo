@@ -16,14 +16,14 @@
     "test:coverage": "bun run --bun vitest run --coverage"
   },
   "dependencies": {
-    "@noble/curves": "2.4.0",
-    "@noble/hashes": "2.4.0",
-    "@noble/post-quantum": "0.7.1"
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0"
   },
   "devDependencies": {
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-istanbul": "5.1.2",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   }
