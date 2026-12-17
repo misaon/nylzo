@@ -1,6 +1,6 @@
 language {
   compatible_with {
-    opentofu = "= 1.13.11"
+    opentofu = "= 1.13.12"
   }
 }
 
@@ -8,7 +8,7 @@ terraform {
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = "5.29.0"
+      version = "5.30.0"
     }
   }
   encryption {
