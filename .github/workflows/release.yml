@@ -168,11 +168,11 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           # renovate: datasource=github-releases depName=sigstore/cosign
-          cosign-release: v3.1.6
+          cosign-release: v3.1.7
       - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           # renovate: datasource=github-releases depName=anchore/syft
-          syft-version: v1.57.2
+          syft-version: v1.58.0
       - name: The base image is the one the distroless project signed
         run: |
           test "$(yq '.kos | length' .goreleaser.yaml)" = 2
@@ -187,7 +187,7 @@ jobs:
         with:
           distribution: goreleaser
           # renovate: datasource=github-releases depName=goreleaser/goreleaser
-          version: v2.20.4
+          version: v2.20.6
           install-only: true
       - name: Build archives, SBOMs and OCI images into the local registry
         env:
@@ -268,7 +268,7 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           # renovate: datasource=github-releases depName=sigstore/cosign
-          cosign-release: v3.1.6
+          cosign-release: v3.1.7
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io

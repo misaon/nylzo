@@ -148,7 +148,7 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           # renovate: datasource=github-releases depName=sigstore/cosign
-          cosign-release: v3.1.6
+          cosign-release: v3.1.7
       - name: Install locked dependencies without lifecycle scripts
         run: bun automation/web-install/main.ts
       - name: Signed checksums of the release the server runs
