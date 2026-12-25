@@ -1,6 +1,6 @@
 language {
   compatible_with {
-    opentofu = "= 1.13.11"
+    opentofu = "= 1.13.13"
   }
 }
 
@@ -8,7 +8,7 @@ terraform {
   required_providers {
     hcloud = {
       source  = "hetznercloud/hcloud"
-      version = "1.71.0"
+      version = "1.72.0"
     }
   }
   encryption {
