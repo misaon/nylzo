@@ -16,7 +16,7 @@ runs:
     - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       with:
         # renovate: datasource=github-releases depName=sigstore/cosign
-        cosign-release: v3.1.6
+        cosign-release: v3.1.7
     # The instance accepts only X25519MLKEM768, which needs OpenSSL 3.5 or newer in curl.
     - name: Find the release the server runs
       id: release
