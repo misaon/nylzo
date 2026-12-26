@@ -26,7 +26,7 @@ jobs:
       contents: read
       checks: read # require successful CI and CodeQL before building a release
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: $/.github/actions/setup
@@ -64,7 +64,7 @@ jobs:
       manifest: ${{ steps.manifest.outputs.sha256 }}
       evidence_manifest: ${{ steps.manifest.outputs.evidence_sha256 }}
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: $/.github/actions/setup
@@ -126,7 +126,7 @@ jobs:
         image: registry:3@sha256:29172d09b5bc18e830ee72cb587f969766f6305b479daacab52575e1bbc27469
         ports: ["127.0.0.1:5000:5000"]
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: $/.github/actions/setup
@@ -222,7 +222,7 @@ jobs:
       id-token: write # keyless cosign signatures and provenance
       attestations: write # build provenance attestations
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: $/.github/actions/setup
