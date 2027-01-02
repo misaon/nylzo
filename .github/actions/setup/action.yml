@@ -39,10 +39,10 @@ runs:
         ref: ${{ inputs.ref }}
         fetch-depth: ${{ inputs.fetch-depth }}
         persist-credentials: false
-    - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+    - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
       with:
         # renovate: datasource=github-releases depName=jdx/mise
-        version: 2026.11.14
+        version: 2026.12.21
         install_args: ${{ inputs.tools }}
         cache: ${{ inputs.cache != 'none' }}
         cache_save: ${{ inputs.cache == 'auto' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
